@@ -5,6 +5,13 @@ from odoo.exceptions import ValidationError
 
 class TestBilling(AccountTestInvoicingCommon):
     @classmethod
+    def _create_company(cls, **vals):
+        currency = cls.env.ref('base.INR')
+        currency.active = True
+        vals['currency_id'] = currency.id
+        return super()._create_company(**vals)
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.env.user.sudo().write({'group_ids': [Command.link(cls.env.ref('golok_driving_school_management.group_manager').id)]})
@@ -13,7 +20,7 @@ class TestBilling(AccountTestInvoicingCommon):
             'property_account_income_id': cls.company_data['default_account_revenue'].id,
         })
         package = cls.env['golok.driving.package'].create(dict(
-            name='Test course', code='BILL', product_id=product.id, vehicle_type='car',
+            name='Basic Car', code='BILL', product_id=product.id, vehicle_type='car',
             transmission='manual', lessons=10, minutes=30, validity=60, fee=5000))
         learner = cls.env['golok.driving.learner'].create({'partner_id': cls.partner_a.id})
         cls.contract = cls.env['golok.driving.enrollment'].create({
@@ -58,3 +65,44 @@ class TestBilling(AccountTestInvoicingCommon):
         html, kind = self.env['ir.actions.report']._render_qweb_html(
             'golok_driving_school_management.print_fees', self.contract.ids)
         self.assertIn(self.contract.reference.encode(), html)
+
+    def test_basic_car_walkthrough(self):
+        from datetime import datetime, time, timedelta
+        c = self.contract
+        self.assertEqual(c.currency_id.name, 'INR')
+        teacher = self.env['golok.driving.instructor'].create({'user_id': self.env.uid, 'vehicle_type': 'car'})
+        car = self.env['golok.driving.vehicle'].create({
+            'registration': 'INR-BASIC', 'vehicle_type': 'car', 'transmission': 'manual'})
+        start = datetime.combine(c.admission + timedelta(days=1), time(4))
+        for key, item in [('vehicle_id', car), ('instructor_id', teacher)]:
+            self.env['golok.driving.availability'].create({
+                key: item.id, 'start': start, 'stop': start + timedelta(hours=10)})
+        self.env['golok.driving.schedule'].create(dict(
+            enrollment_id=c.id, instructor_id=teacher.id, vehicle_id=car.id,
+            start=start, count=10, interval=0, weekdays=False)).action_book()
+        rows = c.lesson_ids.sorted('start')
+        for n in (3, 6):
+            self.env['golok.driving.reschedule'].create(dict(
+                lesson_id=rows[n].id, start=rows[n].start + timedelta(hours=6),
+                vehicle_id=car.id, instructor_id=teacher.id, reason='Practice time change')).action_apply()
+        self.assertEqual(len(c.lesson_ids), 10)
+        self.assertEqual(len(c.lesson_ids.history_ids), 2)
+        rows[:6].action_complete()
+        self.assertEqual((c.progress, c.remaining), (60, 4))
+        c.action_invoice()
+        invoice = c.invoice_ids
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        self.pay_with_statement_line(invoice, self.company_data['default_journal_bank'].id, fields.Date.today(), 3000)
+        self.assertEqual((c.settled, c.outstanding), (3000, 2000))
+        rows[6:].action_complete()
+        for n, marks in enumerate((55, 85)):
+            exam = self.env['golok.driving.test'].create(dict(
+                enrollment_id=c.id, instructor_id=teacher.id, scheduled=start + timedelta(days=n + 1), marks=marks))
+            exam.action_result()
+            self.assertEqual(exam.result, 'passed' if n else 'failed')
+            if not n:
+                with self.assertRaises(ValidationError):
+                    self.env['golok.driving.certificate'].create({'enrollment_id': c.id})
+        certificate = self.env['golok.driving.certificate'].create({'enrollment_id': c.id})
+        self.assertEqual((certificate.lessons, c.state), (10, 'completed'))
