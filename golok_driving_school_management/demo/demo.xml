@@ -1,3 +1,4 @@
-<odoo noupdate="1">
+<odoo>
     <function model="golok.driving.package" name="_install_demo_school"/>
 </odoo>
+
