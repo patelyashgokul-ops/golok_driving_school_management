@@ -2,15 +2,6 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class Completion(models.Model):
-    _inherit = 'golok.driving.enrollment'
-
-    def _graduate(self):
-        self.ensure_one()
-        if self.state == 'ready_for_test':
-            super().write({'state': 'completed'})
-
-
 class Certificate(models.Model):
     _name = 'golok.driving.certificate'
     _inherit = 'golok.driving.numbered'

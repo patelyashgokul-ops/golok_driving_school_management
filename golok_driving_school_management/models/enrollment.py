@@ -85,6 +85,11 @@ class Enrollment(models.Model):
                 state = 'in_progress' if r.remaining else ('ready_for_test' if r.test_required else 'completed')
                 super(Enrollment, r).write({'state': state})
 
+    def _graduate(self):
+        self.ensure_one()
+        if self.state == 'ready_for_test':
+            super().write({'state': 'completed'})
+
     def action_cancel(self):
         self.check_access('write')
         if any(r.state in ('cancelled', 'completed') for r in self):
