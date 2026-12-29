@@ -16,8 +16,8 @@ class DemoSchool(models.Model):
         if not inr.active:
             inr.active = True
 
-        def make(key, model, **values):
-            record = env[model].create(values)
+        def make(key, model_name, **values):
+            record = env[model_name].create(values)
             env['ir.model.data']._update_xmlids([{
                 'record': record, 'xml_id': prefix + 'demo_' + key, 'noupdate': True,
             }])
@@ -81,3 +81,4 @@ class DemoSchool(models.Model):
                         start=stamp + timedelta(hours=3), reason='Learner requested a later time')).action_apply()
                 if n < 6:
                     lesson.action_complete()
+
