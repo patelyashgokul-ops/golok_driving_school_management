@@ -1,0 +1,15 @@
+{
+    'name': 'Driving School Management System',
+    'summary': 'Manage driving school training and enrollment',
+    'author': 'Golok',
+    'version': '20.0.1.0.0',
+    'category': 'Services',
+    'license': 'OPL-1',
+    'price': 79.0,
+    'currency': 'USD',
+    'depends': ['base', 'mail', 'contacts', 'account', 'product', 'web'],
+    'data': [],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+}
