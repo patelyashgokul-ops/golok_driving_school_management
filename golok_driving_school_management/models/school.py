@@ -54,8 +54,8 @@ class Learner(models.Model):
     name = fields.Char(related='partner_id.name', store=True)
     phone = fields.Char(related='partner_id.phone', compute_sudo=False)
     email = fields.Char(related='partner_id.email', compute_sudo=False)
-    emergency_contact = fields.Char()
-    birth_date = fields.Date()
+    emergency_contact = fields.Char(groups='golok_driving_school_management.group_reception')
+    birth_date = fields.Date(groups='golok_driving_school_management.group_reception')
 
     @api.constrains('birth_date', 'partner_id')
     def _validate_identity(self):
@@ -63,4 +63,3 @@ class Learner(models.Model):
             learner.partner_id.check_access('read')
             if not learner.name or (learner.birth_date and learner.birth_date > fields.Date.today()):
                 raise ValidationError(self.env._('Check the contact name and date of birth.'))
-

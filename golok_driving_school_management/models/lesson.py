@@ -56,6 +56,8 @@ class Lesson(models.Model):
     def create(self, vals_list):
         vals_list = [dict(values) for values in vals_list]
         for vals in vals_list:
+            if {'learner_id', 'learner_name', 'minutes', 'history_ids'} & vals.keys():
+                raise ValidationError(self.env._('Learner, duration and history are derived.'))
             if vals.get('state', 'scheduled') not in ('draft', 'scheduled') or vals.get('attendance', 'pending') != 'pending':
                 raise ValidationError(self.env._('Create a draft or scheduled lesson.'))
             vals.setdefault('state', 'scheduled')
@@ -65,7 +67,7 @@ class Lesson(models.Model):
         return records
 
     def write(self, vals):
-        if {'state', 'attendance', 'enrollment_id'} & vals.keys() or (
+        if {'state', 'attendance', 'enrollment_id', 'learner_id', 'learner_name', 'minutes', 'history_ids'} & vals.keys() or (
             SLOTS.intersection(vals) and any(r.state != 'draft' for r in self)
         ):
             raise ValidationError(self.env._('Use the lesson workflow to change a booking.'))

@@ -30,7 +30,7 @@
                         <field name="instructor_id" readonly="id"/><field name="scheduled" readonly="id"/>
                         <field name="attempt"/></group>
                     <group><field name="maximum" readonly="id"/><field name="threshold" readonly="id"/>
-                        <field name="marks" readonly="result != 'scheduled'"/><field name="notes" readonly="result != 'scheduled'"/></group>
+                        <field name="marks" groups="golok_driving_school_management.group_manager,golok_driving_school_management.group_instructor" readonly="result != 'scheduled'"/><field name="notes" readonly="result != 'scheduled'"/></group>
                 </group>
             </sheet>
             </form>

@@ -106,3 +106,21 @@ class TestBilling(AccountTestInvoicingCommon):
                     self.env['golok.driving.certificate'].create({'enrollment_id': c.id})
         certificate = self.env['golok.driving.certificate'].create({'enrollment_id': c.id})
         self.assertEqual((certificate.lessons, c.state), (10, 'completed'))
+
+    def test_credit(self):
+        contract = self.contract
+        contract.action_invoice()
+        invoice = contract.invoice_ids
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        self._reverse_invoice(invoice, post=True)
+        self.assertEqual(contract.credits, 5000)
+        self.assertEqual(contract.outstanding, 0)
+
+    def test_cancelled_invoice(self):
+        self.contract.action_invoice()
+        original = self.contract.invoice_ids
+        original.button_cancel()
+        replacement = self.contract.action_invoice()
+        self.assertNotEqual(original.id, replacement['res_id'])
+        self.assertEqual(self.contract.unbilled, 5000)

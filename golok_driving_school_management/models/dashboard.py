@@ -59,7 +59,10 @@ class Dashboard(models.TransientModel):
                 vehicles=('vehicle', base + [('id', 'in', vehicles.ids), ('status', '=', 'available'),
                                               '|', ('insurance_expiry', '=', False), ('insurance_expiry', '>=', day),
                                               '|', ('fitness_expiry', '=', False), ('fitness_expiry', '>=', day)]))
-        if self.env['golok.driving.enrollment'].new({}).can_bill:
+        if (self.env.su or self.env.user.has_group('account.group_account_invoice') and (
+            self.env.user.has_group('golok_driving_school_management.group_manager') or
+            self.env.user.has_group('golok_driving_school_management.group_accountant')
+        )):
             domains['balance'] = ('enrollment', base + [('currency_id', '=', self.currency_id.id),
                                                         ('invoice_ids.state', '=', 'posted')])
         return domains

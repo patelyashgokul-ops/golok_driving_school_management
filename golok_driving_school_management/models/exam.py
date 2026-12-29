@@ -35,6 +35,8 @@ class DrivingTest(models.Model):
             previous = self.search([('enrollment_id', '=', contract.id)], order='attempt desc', limit=1)
             if previous and previous.result != 'failed':
                 raise ValidationError(self.env._('Only a failed test may be repeated.'))
+            if values.get('marks') and not (self.env.su or self.env.user.has_group('golok_driving_school_management.group_manager')):
+                raise ValidationError(self.env._('Only an examiner or manager can enter marks.'))
             attempts |= super().create(dict(values, result='scheduled', attempt=(previous.attempt or 0) + 1))
         return attempts
 
@@ -45,6 +47,7 @@ class DrivingTest(models.Model):
                 raise ValidationError(self.env._('Check the examiner, passing score and marks.'))
 
     def write(self, vals):
+        self.check_access('write')
         if set(vals) - {'marks', 'notes'} or any(r.result != 'scheduled' for r in self):
             raise ValidationError(self.env._('Test details and final results are protected.'))
         return super().write(vals)

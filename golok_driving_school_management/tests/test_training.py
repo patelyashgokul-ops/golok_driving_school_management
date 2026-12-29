@@ -323,3 +323,79 @@ class TestTraining(TransactionCase):
                                                    records.ids)
             self.assertIn(b'Sample Learner', html)
             self.assertEqual(kind, 'html')
+
+    def test_independent_resources(self):
+        vals = self._booking()
+        teacher = self.env['golok.driving.instructor'].create({'user_id': self.staff.id, 'vehicle_type': 'car'})
+        vehicle = self.env['golok.driving.vehicle'].browse(vals['vehicle_id']).copy({'registration': 'SECOND'})
+        for key, resource in [('instructor_id', teacher), ('vehicle_id', vehicle)]:
+            self.env['golok.driving.availability'].create({
+                key: resource.id, 'start': vals['start'], 'stop': vals['stop']})
+        contact = self.env['res.partner'].create({'name': 'Second learner'})
+        learner = self.env['golok.driving.learner'].create({'partner_id': contact.id})
+        course = self.env['golok.driving.enrollment'].browse(vals['enrollment_id'])
+        second = course.copy({'learner_id': learner.id})
+        second.action_confirm()
+        model = self.env['golok.driving.lesson'].with_user(self.staff)
+        model.create(vals)
+        alt = dict(vals, vehicle_id=vehicle.id, instructor_id=teacher.id, enrollment_id=second.id)
+        for key in ('vehicle_id', 'instructor_id', 'enrollment_id'):
+            with self.subTest(resource=key), self.assertRaisesRegex(ValidationError, 'already booked'):
+                model.create(dict(alt, **{key: vals[key]}))
+        model.create(alt)
+        with self.assertRaises(ValidationError):
+            vehicle.active = False
+        with self.assertRaises(ValidationError):
+            teacher.vehicle_type = 'bike'
+        with self.assertRaises(ValidationError):
+            vehicle.transmission = 'automatic'
+
+    def test_optional_test_and_archive(self):
+        vals = self._booking()
+        c = self.env['golok.driving.enrollment'].browse(vals['enrollment_id'])
+        c.package_id.write({'test_required': False, 'lessons': 1})
+        other = c.copy()
+        other.action_confirm()
+        cert = self.env['golok.driving.certificate']
+        with self.assertRaises(ValidationError):
+            cert.create({'enrollment_id': other.id})
+        row = self.env['golok.driving.lesson'].create(dict(vals, enrollment_id=other.id))
+        row.action_complete()
+        issued = cert.create({'enrollment_id': other.id})
+        self.assertEqual(issued.lessons, 1)
+        self.learner.action_archive()
+        self.assertEqual(other.progress, 100)
+        self.assertTrue(row.exists())
+
+    def test_threshold(self):
+        lessons = self._ten()
+        lessons.action_complete()
+        exam = self.env['golok.driving.test'].create({
+            'enrollment_id': lessons.enrollment_id.id, 'instructor_id': lessons.instructor_id.id,
+            'scheduled': lessons[-1].stop, 'marks': 70})
+        exam.action_result()
+        self.assertEqual(exam.result, 'passed')
+
+    def test_import_conflict(self):
+        vals = self._booking()
+        model = self.env['golok.driving.lesson'].with_user(self.staff).with_context(tz='UTC')
+        model.create(vals)
+        keys = ['enrollment_id/.id', 'instructor_id/.id', 'vehicle_id/.id', 'start', 'stop']
+        result = model.load(keys, [[str(vals[key.split('/')[0]]) for key in keys]])
+        self.assertFalse(result['ids'])
+        self.assertIn('already booked', str(result['messages']))
+
+    def test_timezone(self):
+        vals = self._booking()
+        row = self.env['golok.driving.lesson'].create(vals)
+        india = fields.Datetime.context_timestamp(row.with_context(tz='Asia/Kolkata'), row.start)
+        self.assertEqual((india.hour, india.minute), (14, 30))
+        self.assertIn('date_start', row.get_view(view_type='calendar')['arch'])
+
+    def test_cross_company(self):
+        branch = self.env['res.company'].create({'name': 'Branch B'})
+        course = self._course()
+        learner = self.env['golok.driving.learner'].with_company(branch).create({'partner_id': self.contact.id})
+        from odoo.exceptions import UserError
+        with self.assertRaises(UserError):
+            self.env['golok.driving.enrollment'].create({'learner_id': learner.id, 'package_id': course.id})

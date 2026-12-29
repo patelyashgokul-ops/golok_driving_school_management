@@ -15,7 +15,7 @@
                     <h2 t-if="o.revoked" style="color:#b42318">REVOKED</h2>
                     <p style="margin-top:50px">This certifies that</p>
                     <div style="font-size:34px;color:#157759;font-family:Georgia,serif" t-field="o.learner"/>
-                    <p>completed <b t-field="o.lessons"/> driving lessons in</p>
+                    <p>completed the following course with <b t-field="o.lessons"/> lesson(s)</p>
                     <h2 t-field="o.course"/>
                     <p>Completion date <span t-field="o.completion"/></p>
                     <table style="width:100%;margin-top:100px;border-top:1px solid #714B67;padding-top:16px">

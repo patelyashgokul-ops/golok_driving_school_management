@@ -29,6 +29,8 @@ class Move(models.Model):
         for move in self.filtered('driving_enrollment_id'):
             contract = move.driving_enrollment_id
             contract._check_billing()
+            if contract.state in ('cancelled', 'draft'):
+                raise ValidationError(self.env._('Cannot post an invoice for an inactive agreement.'))
             lines = move.invoice_line_ids.filtered(lambda line: line.display_type == 'product')
             if (len(lines) != 1 or lines.product_id != contract.product_id or lines.quantity != 1
                     or lines.discount or contract.currency_id.compare_amounts(lines.price_unit, contract.fee)):
@@ -95,6 +97,7 @@ class FeePlan(models.Model):
     @api.depends('invoice_ids.state', 'invoice_ids.amount_residual', 'invoice_ids.amount_total',
                  'invoice_ids.reversal_move_ids.state', 'invoice_ids.reversal_move_ids.amount_residual',
                  'invoice_ids.reversal_move_ids.amount_total', 'fee', 'state')
+    @api.depends_context('uid')
     def _balances(self):
         for r in self:
             if not r.can_bill:
