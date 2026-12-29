@@ -256,9 +256,10 @@ class TestTraining(TransactionCase):
         one.marks = 55
         one.action_result()
         self.assertEqual(one.result, 'failed')
+        two = exam.create(dict(values, scheduled=one.scheduled + timedelta(days=1)))
+
         with self.assertRaises(ValidationError):
             one.marks = 99
-        two = exam.create(dict(values, scheduled=one.scheduled + timedelta(days=1)))
         with self.assertRaises(ValidationError):
             two.marks = 101
         two.with_user(self.teacher).marks = 85
@@ -436,3 +437,4 @@ class TestTraining(TransactionCase):
         self.assertEqual((dashboard.learners, dashboard.today, dashboard.balance), (0, 0, 0))
         self.assertNotIn(self.learner.id, self.env['golok.driving.learner'].search(
             dashboard.with_context(metric='learners').action_details()['domain']).ids)
+

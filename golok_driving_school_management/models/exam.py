@@ -33,6 +33,7 @@ class DrivingTest(models.Model):
             if contract.state != 'ready_for_test' or contract.remaining or not contract.test_required:
                 raise ValidationError(self.env._('Complete the required training before scheduling the test.'))
             previous = self.search([('enrollment_id', '=', contract.id)], order='attempt desc', limit=1)
+            previous.flush_recordset(['result'])
             if previous and previous.result != 'failed':
                 raise ValidationError(self.env._('Only a failed test may be repeated.'))
             if values.get('marks') and not (self.env.su or self.env.user.has_group('golok_driving_school_management.group_manager')):
@@ -59,3 +60,4 @@ class DrivingTest(models.Model):
             if r.result != 'scheduled' or r.enrollment_id.sudo().state != 'ready_for_test':
                 raise ValidationError(self.env._('This test cannot be finalized.'))
             super(DrivingTest, r).write({'result': 'passed' if r.marks >= r.threshold else 'failed'})
+

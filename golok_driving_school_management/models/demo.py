@@ -27,6 +27,8 @@ class DemoSchool(models.Model):
                        currency_id=inr.id, country_id=env.ref('base.in').id)
         company.partner_id.tz = 'Asia/Kolkata'
         env = self.with_env(env).with_company(company).env
+        for i, skill in enumerate(('Steering control', 'Parking', 'Mirror checks', 'Safe observation')):
+            make('skill_%s' % i, 'golok.driving.skill', name=skill)
         packages = []
         for i, (name, count, duration, fee) in enumerate([
             ('Basic Car', 10, 30, 5000), ('Advanced', 20, 45, 12000), ('Refresher', 5, 30, 2500),
