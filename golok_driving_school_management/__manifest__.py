@@ -1,5 +1,6 @@
 {'name': 'Driving School Management System',
- 'summary': 'Manage driving school training and enrollment',
+ 'summary': 'Schedule driving lessons, track attendance, manage fees and issue training '
+            'certificates',
  'author': 'Golok',
  'version': '20.0.1.0.0',
  'category': 'Services',
@@ -31,4 +32,5 @@
  'application': True,
  'installable': True,
  'auto_install': False,
- 'demo': ['demo/demo.xml']}
+ 'demo': ['demo/demo.xml'],
+ 'images': ['static/description/banner.png']}
