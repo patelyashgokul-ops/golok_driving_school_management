@@ -19,7 +19,10 @@
           'views/availability.xml',
           'views/lesson.xml',
           'data/guard.xml',
-          'wizard/schedule.xml'],
+          'wizard/schedule.xml',
+          'views/skill.xml',
+          'views/assessment.xml',
+          'data/skills.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

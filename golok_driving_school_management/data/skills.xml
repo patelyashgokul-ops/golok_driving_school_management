@@ -1,0 +1,6 @@
+<odoo noupdate="1">
+    <record id="skill_0" model="golok.driving.skill"><field name="name">Steering control</field></record>
+    <record id="skill_1" model="golok.driving.skill"><field name="name">Parking</field></record>
+    <record id="skill_2" model="golok.driving.skill"><field name="name">Mirror checks</field></record>
+    <record id="skill_3" model="golok.driving.skill"><field name="name">Safe observation</field></record>
+</odoo>

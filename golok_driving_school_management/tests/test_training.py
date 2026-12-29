@@ -228,3 +228,18 @@ class TestTraining(TransactionCase):
         lessons[0].action_no_show()
         lessons[1].action_cancel()
         self.assertEqual((lessons.enrollment_id.remaining, lessons.enrollment_id.unbooked), (10, 2))
+
+    def test_assessment(self):
+        lesson = self._ten()[0]
+        lesson.action_start()
+        skill = self.env['golok.driving.skill'].create({'name': 'Parking'})
+        scores = self.env['golok.driving.assessment'].with_user(self.teacher)
+        vals = dict(lesson_id=lesson.id, skill_id=skill.id)
+        with self.assertRaises(ValidationError):
+            scores.create(dict(vals, score=6))
+        score = scores.create(dict(vals, score=4))
+        self.assertEqual(score.instructor_id.user_id.id, self.teacher.id)
+        with mute_logger('odoo.sql_db'), self.assertRaises(UniqueViolation):
+            scores.create(dict(vals, score=5))
+        with self.assertRaises(AccessError):
+            score.write({'score': 3})

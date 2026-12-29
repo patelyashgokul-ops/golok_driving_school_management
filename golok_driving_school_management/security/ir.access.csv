@@ -30,3 +30,11 @@ lesson_history_companies,lesson.history allowed companies,golok.driving.lesson.h
 lesson_history_reception,lesson.history reception,golok.driving.lesson.history,group_reception,cr,
 reschedule_companies,reschedule allowed companies,golok.driving.reschedule,,crud,"[('company_id','in',company_ids)]"
 reschedule_reception,reschedule reception,golok.driving.reschedule,group_reception,crud,"[('create_uid','=',user.id)]"
+skill_companies,skill allowed companies,golok.driving.skill,,crud,"[('company_id','in',company_ids)]"
+skill_manager,skill manager,golok.driving.skill,group_manager,cru,
+skill_reception,skill reception,golok.driving.skill,group_reception,r,
+skill_instructor,skill instructor,golok.driving.skill,group_instructor,r,
+assessment_companies,assessment allowed companies,golok.driving.assessment,,crud,"[('company_id','in',company_ids)]"
+assessment_reception,assessment reception,golok.driving.assessment,group_reception,r,
+assessment_manager,assessment manager,golok.driving.assessment,group_manager,cr,
+assessment_instructor,assessment instructor,golok.driving.assessment,group_instructor,cr,"[('lesson_id.instructor_id.user_id','=',user.id)]"
