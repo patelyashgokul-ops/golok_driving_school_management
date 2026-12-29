@@ -399,3 +399,40 @@ class TestTraining(TransactionCase):
         from odoo.exceptions import UserError
         with self.assertRaises(UserError):
             self.env['golok.driving.enrollment'].create({'learner_id': learner.id, 'package_id': course.id})
+
+    def test_calendar_controls(self):
+        vals = self._booking()
+        rows = self.env['golok.driving.lesson'].with_user(self.staff)
+        contract = self.env['golok.driving.enrollment'].browse(vals['enrollment_id'])
+        with self.assertRaises(ValidationError):
+            contract.package_id.lessons = 0
+        with self.assertRaises(ValidationError):
+            contract.package_id.validity = -1
+        teacher = self.env['golok.driving.instructor'].browse(vals['instructor_id'])
+        teacher.active = False
+        with self.assertRaises(ValidationError):
+            rows.create(vals)
+        teacher.active = True
+        lesson = rows.create(vals)
+        for obj in (teacher, contract, lesson.vehicle_id):
+            action = obj.action_lessons()
+            self.assertIn('calendar', action['view_mode'])
+            self.assertIn(lesson.id, rows.search(action['domain']).ids)
+        with self.assertRaises(ValidationError):
+            lesson.write({'start': vals['start'] + timedelta(hours=1), 'stop': vals['stop'] + timedelta(hours=1)})
+        wizard = self.env['golok.driving.reschedule'].with_user(self.staff).with_context(
+            lesson.action_reschedule()['context']).create({'reason': 'Later start'})
+        for n in (1, 2):
+            wizard.start = vals['start'] + timedelta(hours=n)
+            wizard.action_apply()
+        self.assertEqual(lesson.change_count, 2)
+        lesson.action_complete()
+        with self.assertRaises(ValidationError):
+            wizard.action_apply()
+
+    def test_empty_dashboard(self):
+        branch = self.env['res.company'].create({'name': 'Empty School'})
+        dashboard = self.env['golok.driving.dashboard'].with_company(branch).create({})
+        self.assertEqual((dashboard.learners, dashboard.today, dashboard.balance), (0, 0, 0))
+        self.assertNotIn(self.learner.id, self.env['golok.driving.learner'].search(
+            dashboard.with_context(metric='learners').action_details()['domain']).ids)

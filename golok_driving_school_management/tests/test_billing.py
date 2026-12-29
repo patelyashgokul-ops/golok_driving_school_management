@@ -124,3 +124,16 @@ class TestBilling(AccountTestInvoicingCommon):
         replacement = self.contract.action_invoice()
         self.assertNotEqual(original.id, replacement['res_id'])
         self.assertEqual(self.contract.unbilled, 5000)
+
+    def test_unreconciled(self):
+        c = self.contract
+        c.action_invoice()
+        c.invoice_ids.invoice_date = fields.Date.today()
+        c.invoice_ids.action_post()
+        payment = self.init_payment(3000, partner=self.partner_a, date=fields.Date.today())
+        self.assertEqual(c.outstanding, 5000)
+        payment.action_post()
+        self.assertEqual(c.outstanding, 5000)
+        self.assertEqual(c.settled, 0)
+        self.assertEqual(c.invoice_ids.currency_id, c.currency_id)
+        self.assertEqual(c.currency_id.name, 'INR')
