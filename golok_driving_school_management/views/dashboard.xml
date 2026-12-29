@@ -1,0 +1,58 @@
+<odoo>
+    <record id="dashboard_form" model="ir.ui.view">
+        <field name="name">golok.driving.dashboard.form</field>
+        <field name="model">golok.driving.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <sheet>
+                    <h1>Driving School</h1>
+                    <group>
+                        <field name="company_id" readonly="1"/><field name="currency_id" invisible="not finance"/>
+                        <field name="operations" invisible="1"/><field name="training" invisible="1"/><field name="finance" invisible="1"/>
+                    </group>
+                    <div class="d-flex flex-wrap">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not operations" context="{'metric':'learners'}">
+                        <i class="fa fa-users fa-lg text-primary me-2" title="Active learners"/><span>Active learners</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="learners" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not operations" context="{'metric':'instructors'}">
+                        <i class="fa fa-id-card fa-lg text-primary me-2" title="Active instructors"/><span>Active instructors</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="instructors" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not operations" context="{'metric':'vehicles'}">
+                        <i class="fa fa-car fa-lg text-primary me-2" title="Available vehicles now"/><span>Available vehicles now</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="vehicles" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'today'}">
+                        <i class="fa fa-calendar fa-lg text-primary me-2" title="Lessons today"/><span>Lessons today</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="today" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'pending'}">
+                        <i class="fa fa-pencil fa-lg text-primary me-2" title="Pending tests"/><span>Pending tests</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="pending" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'week'}">
+                        <i class="fa fa-clock-o fa-lg text-primary me-2" title="Scheduled this week"/><span>Scheduled this week</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="week" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'done'}">
+                        <i class="fa fa-check fa-lg text-primary me-2" title="Completed this week"/><span>Completed this week</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="done" readonly="1"/></div>
+                    </button>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not finance" context="{'metric':'balance'}">
+                        <i class="fa fa-money fa-lg text-primary me-2" title="Outstanding fees"/><span>Outstanding fees</span>
+                        <div class="fs-1 fw-bold mt-2"><field name="balance" readonly="1"/></div>
+                    </button>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dashboard_action" model="ir.actions.server">
+        <field name="name">Dashboard</field>
+        <field name="model_id" ref="model_golok_driving_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_dashboard()</field>
+    </record>
+    <menuitem id="menu_dashboard" name="Dashboard" action="dashboard_action" parent="menu_school" sequence="1"/>
+</odoo>

@@ -48,3 +48,7 @@ test_instructor,test instructor,golok.driving.test,group_instructor,ru,"[('instr
 certificate_companies,certificate allowed companies,golok.driving.certificate,,crud,"[('company_id','in',company_ids)]"
 certificate_manager,certificate manager,golok.driving.certificate,group_manager,cru,
 certificate_reception,certificate reception,golok.driving.certificate,group_reception,r,
+dashboard_companies,dashboard allowed companies,golok.driving.dashboard,,crud,"[('company_id','in',company_ids)]"
+dashboard_reception,dashboard reception,golok.driving.dashboard,group_reception,crud,"[('create_uid','=',user.id)]"
+dashboard_instructor,dashboard instructor,golok.driving.dashboard,group_instructor,crud,"[('create_uid','=',user.id)]"
+dashboard_accountant,dashboard accountant,golok.driving.dashboard,group_accountant,crud,"[('create_uid','=',user.id)]"

@@ -302,3 +302,15 @@ class TestTraining(TransactionCase):
             for mode in ('list', 'form', 'search'):
                 view = self.env['golok.driving.' + model].with_user(user).get_view(view_type=mode)
                 self.assertTrue(view['arch'])
+
+    def test_dashboard(self):
+        self._ten()
+        dashboard = self.env['golok.driving.dashboard'].with_user(self.staff).create({})
+        self.assertTrue(dashboard.operations)
+        self.assertFalse(dashboard.finance)
+        action = dashboard.with_context(metric='learners').action_details()
+        self.assertEqual(dashboard.learners, self.learner.search_count(action['domain']))
+        teacher = self.env['golok.driving.dashboard'].with_user(self.teacher).create({})
+        self.assertFalse(teacher.operations)
+        with self.assertRaises(AccessError):
+            teacher.with_context(metric='balance').action_details()

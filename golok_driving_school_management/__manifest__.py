@@ -25,7 +25,8 @@
           'data/skills.xml',
           'views/test.xml',
           'views/certificate.xml',
-          'reports/certificate.xml'],
+          'reports/certificate.xml',
+          'views/dashboard.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}
