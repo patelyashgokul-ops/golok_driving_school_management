@@ -26,7 +26,9 @@
                 <field name="state" widget="statusbar"/>
             </header>
             <sheet>
-                <div name="button_box" class="oe_button_box"><button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/></div>
+                <div name="button_box" class="oe_button_box">
+                    <button type="object" name="action_invoice" icon="fa-file-text-o" class="oe_stat_button"
+                            groups="account.group_account_invoice" string="Invoice" invisible="state == 'draft'"/><button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/></div>
                 <group>
                     <group>
                         <field name="reference"/><field name="company_id" readonly="id"/>
