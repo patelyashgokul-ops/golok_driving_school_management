@@ -1,0 +1,53 @@
+<odoo>
+    <record id="certificate_list" model="ir.ui.view">
+        <field name="name">golok.driving.certificate.list</field>
+        <field name="model">golok.driving.certificate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference"/>
+                <field name="learner"/>
+                <field name="course"/>
+                <field name="issued"/>
+                <field name="signer"/>
+                <field name="revoked"/>
+            </list>
+        </field>
+    </record>
+    <record id="certificate_form" model="ir.ui.view">
+        <field name="name">golok.driving.certificate.form</field>
+        <field name="model">golok.driving.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+            <header>
+                <button name="action_print" string="Print certificate" type="object" invisible="not id or revoked"/>
+                <button name="action_revoke" string="Revoke" type="object" invisible="not id or revoked"
+                    groups="golok_driving_school_management.group_manager" confirm="Revoke this certificate?"/>
+            </header>
+            <sheet>
+                <group>
+                    <field name="enrollment_id" readonly="id"/><field name="reference"/><field name="learner"/>
+                    <field name="company_id" readonly="id"/><field name="course"/><field name="lessons"/>
+                    <field name="issued"/><field name="completion"/><field name="signer"/><field name="revoked"/>
+                </group>
+            </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="certificate_search" model="ir.ui.view">
+        <field name="name">golok.driving.certificate.search</field>
+        <field name="model">golok.driving.certificate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <field name="learner"/>
+                <field name="enrollment_id"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_certificate" model="ir.actions.act_window">
+        <field name="name">Certificates</field>
+        <field name="res_model">golok.driving.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_certificate" parent="menu_school" action="action_certificate"/>
+</odoo>

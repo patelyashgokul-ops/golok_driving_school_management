@@ -23,7 +23,9 @@
           'views/skill.xml',
           'views/assessment.xml',
           'data/skills.xml',
-          'views/test.xml'],
+          'views/test.xml',
+          'views/certificate.xml',
+          'reports/certificate.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

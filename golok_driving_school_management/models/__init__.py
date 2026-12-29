@@ -7,3 +7,4 @@ from . import booking
 from . import assessment
 from . import billing
 from . import exam
+from . import certificate

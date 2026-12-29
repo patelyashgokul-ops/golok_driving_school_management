@@ -268,3 +268,20 @@ class TestTraining(TransactionCase):
 
     def test_attempts(self):
         self._passed()
+
+    def test_certificate(self):
+        model = self.env['golok.driving.certificate']
+        contract = self._passed()
+        vals = {'enrollment_id': contract.id}
+        with self.assertRaises(AccessError):
+            model.with_user(self.staff).create(vals)
+        cert = model.create(vals)
+        with self.assertRaises(ValidationError):
+            model.create(vals)
+        self.assertEqual(contract.state, 'completed')
+        pdf, kind = self.env['ir.actions.report'].with_context(force_report_rendering=True)._render_qweb_pdf(
+            'golok_driving_school_management.print_certificate', res_ids=cert.ids)
+        self.assertEqual(kind, 'pdf')
+        self.assertTrue(pdf.startswith(b'%PDF'))
+        cert.action_revoke()
+        self.assertNotEqual(cert.reference, model.create(vals).reference)

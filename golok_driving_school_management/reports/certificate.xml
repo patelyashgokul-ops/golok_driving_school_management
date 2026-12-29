@@ -1,0 +1,30 @@
+<odoo>
+    <record id="print_certificate" model="ir.actions.report">
+        <field name="name">Training certificate</field>
+        <field name="model">golok.driving.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_driving_school_management.training_certificate</field>
+    </record>
+    <template id="training_certificate">
+        <html><head><meta charset="UTF-8"/></head><body><main>
+            <t t-foreach="docs" t-as="o">
+                <div class="article" t-att-data-oe-id="o.id" t-att-data-oe-model="o._name"
+                     style="font-family:Arial,sans-serif;text-align:center;color:#18283F;border:3px solid #714B67;padding:60px 36px;page-break-after:always">
+                    <div style="font-size:19px;color:#714B67;letter-spacing:2px" t-field="o.company_id"/>
+                    <h1 style="font-size:36px;margin-top:70px">Certificate of training</h1>
+                    <h2 t-if="o.revoked" style="color:#b42318">REVOKED</h2>
+                    <p style="margin-top:50px">This certifies that</p>
+                    <div style="font-size:34px;color:#157759;font-family:Georgia,serif" t-field="o.learner"/>
+                    <p>completed <b t-field="o.lessons"/> driving lessons in</p>
+                    <h2 t-field="o.course"/>
+                    <p>Completion date <span t-field="o.completion"/></p>
+                    <table style="width:100%;margin-top:100px;border-top:1px solid #714B67;padding-top:16px">
+                        <tr><td style="text-align:left"><b t-field="o.reference"/><br/>Issued <span t-field="o.issued"/></td>
+                        <td style="text-align:right"><b t-field="o.signer"/><br/>Authorized signer</td></tr>
+                    </table>
+                    <p style="margin-top:60px;font-size:13px">This record confirms internal training only. It does not grant a driving licence.</p>
+                </div>
+            </t>
+        </main></body></html>
+    </template>
+</odoo>
