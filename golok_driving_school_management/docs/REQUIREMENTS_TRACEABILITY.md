@@ -108,9 +108,9 @@ Additional coverage needed beyond the named checks includes skill score and dupl
 | UI-04 | list | 18, 19, 20 | Verified | test_access_matrix, native view compilation |
 | UI-05 | form | 18, 19, 20 | Verified | test_access_matrix, native view compilation |
 | UI-06 | kanban where configured | 18, 19, 20 | N/A | Native forms, lists and calendar, no kanban configured |
-| UI-07 | calendar | 18, 19, 20 | Pending | Requires a dedicated check |
+| UI-07 | calendar | 18, 19, 20 | Verified | Playwright local Chromium, calendar week view and 390 x 844 dashboard |
 | UI-08 | search/group | 18, 19, 20 | Verified | test_access_matrix, native view compilation |
-| UI-09 | responsive | 18, 19, 20 | Pending | Requires a dedicated check |
+| UI-09 | responsive | 18, 19, 20 | Verified | Playwright local Chromium, calendar week view and 390 x 844 dashboard |
 | UI-10 | empty state | 18, 19, 20 | Verified | test_empty_dashboard |
 | UI-11 | progress PDF | 18, 19, 20 | Verified | test_reports and local PDF visual review |
 | UI-12 | instructor PDF | 18, 19, 20 | Verified | test_reports and local PDF visual review |
