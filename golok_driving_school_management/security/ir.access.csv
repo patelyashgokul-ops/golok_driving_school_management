@@ -38,3 +38,6 @@ assessment_companies,assessment allowed companies,golok.driving.assessment,,crud
 assessment_reception,assessment reception,golok.driving.assessment,group_reception,r,
 assessment_manager,assessment manager,golok.driving.assessment,group_manager,cr,
 assessment_instructor,assessment instructor,golok.driving.assessment,group_instructor,cr,"[('lesson_id.instructor_id.user_id','=',user.id)]"
+fee_installment_companies,fee.installment allowed companies,golok.driving.fee.installment,,crud,"[('company_id','in',company_ids)]"
+fee_installment_manager,fee.installment manager,golok.driving.fee.installment,group_manager,cru,
+fee_installment_accountant,fee.installment accountant,golok.driving.fee.installment,group_accountant,cru,

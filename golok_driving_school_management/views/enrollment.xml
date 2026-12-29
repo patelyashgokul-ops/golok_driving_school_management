@@ -46,6 +46,16 @@
                     <field name="completed_count"/><field name="remaining"/><field name="unbooked"/>
                     <field name="progress" widget="progressbar"/>
                 </group>
+                <group string="Billing" groups="account.group_account_invoice" invisible="not course">
+                    <field name="billed"/><field name="unbilled"/><field name="settled"/>
+                    <field name="credits"/><field name="outstanding"/>
+                    <field name="installment_ids" context="{'default_company_id': company_id}">
+                        <list editable="bottom">
+                            <field name="due"/><field name="amount"/><field name="currency_id"/><field name="status"/>
+                        </list>
+                    </field>
+                    <button name="action_check_plan" type="object" string="Check total"/>
+                </group>
             </sheet>
             </form>
         </field>

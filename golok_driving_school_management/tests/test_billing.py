@@ -33,3 +33,23 @@ class TestBilling(AccountTestInvoicingCommon):
         invoice.action_post()
         self.assertEqual(invoice.state, 'posted')
 
+
+    def test_settlements(self):
+        c = self.contract
+        today = fields.Date.today()
+        self.assertEqual(c.unbilled, 5000)
+        self.env['golok.driving.fee.installment'].create([
+            dict(enrollment_id=c.id, amount=value, due=today) for value in (3000, 2000)])
+        c.action_check_plan()
+        c.action_invoice()
+        invoice = c.invoice_ids
+        self.assertEqual(c.outstanding, 0)
+        invoice.invoice_date = today
+        invoice.action_post()
+        self.assertEqual(c.outstanding, 5000)
+        bank = self.company_data['default_journal_bank']
+        self.pay_with_statement_line(invoice, bank.id, today, 3000)
+        self.assertEqual((c.settled, c.outstanding), (3000, 2000))
+        self.pay_with_statement_line(invoice, bank.id, today, 2000)
+        self.assertEqual(c.outstanding, 0)
+        self.assertEqual(c.installment_ids.mapped('status'), ['settled', 'settled'])

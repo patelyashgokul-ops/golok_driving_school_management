@@ -68,3 +68,76 @@ class Billing(models.Model):
             })
         return {'type': 'ir.actions.act_window', 'res_model': 'account.move', 'view_mode': 'form',
                 'res_id': invoices.id}
+
+
+class FeePlan(models.Model):
+    _inherit = 'golok.driving.enrollment'
+
+    installment_ids = fields.One2many('golok.driving.fee.installment', 'enrollment_id',
+                                      groups='account.group_account_invoice')
+    billed = fields.Monetary(compute='_balances', groups='account.group_account_invoice')
+    outstanding = fields.Monetary(compute='_balances', groups='account.group_account_invoice')
+    settled = fields.Monetary(compute='_balances', groups='account.group_account_invoice')
+    credits = fields.Monetary(compute='_balances', groups='account.group_account_invoice')
+    unbilled = fields.Monetary(compute='_balances', groups='account.group_account_invoice')
+
+    @api.depends('invoice_ids.state', 'invoice_ids.amount_residual', 'invoice_ids.amount_total',
+                 'invoice_ids.reversal_move_ids.state', 'invoice_ids.reversal_move_ids.amount_residual',
+                 'invoice_ids.reversal_move_ids.amount_total', 'fee')
+    def _balances(self):
+        for r in self:
+            r._check_billing()
+            posted = r.invoice_ids.filtered(lambda move: move.state == 'posted')
+            credits = posted.reversal_move_ids.filtered(lambda m: m.state == 'posted' and m.move_type == 'out_refund')
+            r.credits = sum(credits.mapped('amount_total'))
+            r.billed = sum(posted.mapped('amount_total')) - r.credits
+            r.outstanding = sum(posted.mapped('amount_residual')) - sum(credits.mapped('amount_residual'))
+            r.settled = r.billed - r.outstanding
+            r.unbilled = 0 if posted or r.state == 'cancelled' else r.fee
+
+    def action_check_plan(self):
+        self.ensure_one()
+        self._check_billing()
+        if self.currency_id.compare_amounts(sum(self.installment_ids.mapped('amount')), self.fee):
+            raise ValidationError(self.env._('Installments must total the agreed fee.'))
+        return {'type': 'ir.actions.client', 'tag': 'display_notification',
+                'params': {'message': self.env._('Installments match the agreement.'), 'type': 'success'}}
+
+
+class Installment(models.Model):
+    _name = 'golok.driving.fee.installment'
+    _inherit = 'golok.driving.record'
+    _description = 'Training fee installment'
+    _order = 'due, id'
+    _rec_name = 'due'
+
+    enrollment_id = fields.Many2one('golok.driving.enrollment', required=True, check_company=True, ondelete='restrict')
+    due = fields.Date(required=True)
+    currency_id = fields.Many2one(related='enrollment_id.currency_id')
+    amount = fields.Monetary(required=True)
+    status = fields.Selection([('planned', 'Planned'), ('partial', 'Partly settled'), ('settled', 'Settled'),
+                               ('overdue', 'Overdue')], compute='_status')
+
+    @api.constrains('amount', 'enrollment_id', 'due')
+    def _validate_amounts(self):
+        self.env['golok.driving.guard']._serialize()
+        for line in self:
+            contract = line.enrollment_id
+            contract._check_billing()
+            if contract.state in ('draft', 'cancelled') or line.amount <= 0 or contract.currency_id.compare_amounts(
+                    sum(contract.installment_ids.mapped('amount')), contract.fee) > 0:
+                raise ValidationError(self.env._('Use a positive installment within the agreed fee.'))
+
+    @api.depends('enrollment_id.settled', 'enrollment_id.credits', 'enrollment_id.installment_ids.amount',
+                 'enrollment_id.installment_ids.due')
+    def _status(self):
+        for contract in self.enrollment_id:
+            available = contract.settled + contract.credits
+            for line in contract.installment_ids.sorted('due'):
+                if contract.currency_id.compare_amounts(available, line.amount) >= 0:
+                    line.status = 'settled'
+                elif line.due < fields.Date.context_today(line):
+                    line.status = 'overdue'
+                else:
+                    line.status = 'partial' if available > 0 else 'planned'
+                available -= line.amount
