@@ -15,7 +15,9 @@
           'views/package.xml',
           'views/enrollment.xml',
           'views/instructor.xml',
-          'views/vehicle.xml'],
+          'views/vehicle.xml',
+          'views/availability.xml',
+          'views/lesson.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

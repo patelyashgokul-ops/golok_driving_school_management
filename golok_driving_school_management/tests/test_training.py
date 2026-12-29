@@ -106,3 +106,31 @@ class TestTraining(TransactionCase):
             car.copy({'registration': 'test 01'})
         with self.assertRaises(ValidationError):
             instructor.experience = -1
+
+    def _booking(self):
+        contract = self._enroll()
+        contract.action_confirm()
+        teacher, car = self._resources()
+        start = fields.Datetime.to_datetime(contract.admission) + timedelta(days=2, hours=9)
+        for key, resource in [('instructor_id', teacher), ('vehicle_id', car)]:
+            self.env['golok.driving.availability'].create({
+                key: resource.id, 'start': start, 'stop': start + timedelta(hours=12),
+            })
+        return dict(enrollment_id=contract.id, instructor_id=teacher.id, vehicle_id=car.id,
+                    start=start, stop=start + timedelta(minutes=30))
+
+    def test_lesson(self):
+        vals = self._booking()
+        lessons = self.env['golok.driving.lesson'].with_user(self.staff)
+        for minutes in (0, -1, 31):
+            with self.assertRaises(ValidationError):
+                lessons.create(dict(vals, stop=vals['start'] + timedelta(minutes=minutes)))
+        car = self.env['golok.driving.vehicle'].browse(vals['vehicle_id'])
+        car.status = 'maintenance'
+        with self.assertRaises(ValidationError):
+            lessons.create(vals)
+        car.status = 'available'
+        lesson = lessons.create(vals)
+        self.assertEqual(lesson.with_user(self.teacher).learner_name, self.contact.name)
+        lesson.action_cancel()
+        self.assertEqual(lesson.state, 'cancelled')

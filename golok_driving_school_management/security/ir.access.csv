@@ -17,3 +17,9 @@ vehicle_companies,vehicle allowed companies,golok.driving.vehicle,,crud,"[('comp
 vehicle_manager,vehicle manager,golok.driving.vehicle,group_manager,cru,
 vehicle_reception,vehicle reception,golok.driving.vehicle,group_reception,r,
 vehicle_instructor,vehicle instructor,golok.driving.vehicle,group_instructor,r,
+availability_companies,availability allowed companies,golok.driving.availability,,crud,"[('company_id','in',company_ids)]"
+availability_manager,availability manager,golok.driving.availability,group_manager,cru,
+availability_reception,availability reception,golok.driving.availability,group_reception,r,
+lesson_companies,lesson allowed companies,golok.driving.lesson,,crud,"[('company_id','in',company_ids)]"
+lesson_reception,lesson reception,golok.driving.lesson,group_reception,cru,
+lesson_instructor,lesson instructor,golok.driving.lesson,group_instructor,r,"[('instructor_id.user_id','=',user.id)]"
