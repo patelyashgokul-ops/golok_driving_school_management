@@ -1,0 +1,46 @@
+<odoo>
+    <record id="scope_operations" model="res.groups.privilege">
+        <field name="name">Driving School — Operations</field>
+    </record>
+    <record id="group_reception" model="res.groups">
+        <field name="name">Receptionist</field>
+        <field name="privilege_id" ref="scope_operations"/>
+        <field name="sequence">1</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+
+    </record>
+    <record id="group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="scope_operations"/>
+        <field name="sequence">2</field>
+        <field name="implied_ids" eval="[(4, ref('group_reception'))]"/>
+
+    </record>
+    <record id="group_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id" ref="scope_operations"/>
+        <field name="sequence">3</field>
+        <field name="implied_ids" eval="[(4, ref('group_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="scope_instructor" model="res.groups.privilege">
+        <field name="name">Driving School — Instructor</field>
+    </record>
+    <record id="group_instructor" model="res.groups">
+        <field name="name">Instructor</field>
+        <field name="privilege_id" ref="scope_instructor"/>
+        <field name="sequence">4</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+
+    </record>
+    <record id="scope_accountant" model="res.groups.privilege">
+        <field name="name">Driving School — Accountant</field>
+    </record>
+    <record id="group_accountant" model="res.groups">
+        <field name="name">Accountant</field>
+        <field name="privilege_id" ref="scope_accountant"/>
+        <field name="sequence">5</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+
+    </record>
+</odoo>

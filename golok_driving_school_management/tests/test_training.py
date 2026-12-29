@@ -1,0 +1,108 @@
+from datetime import timedelta
+
+from psycopg2.errors import UniqueViolation, NotNullViolation
+from odoo.tools import mute_logger
+from odoo import fields
+from odoo.exceptions import AccessError, ValidationError
+from odoo.tests import TransactionCase
+from odoo.tests.common import new_test_user
+
+
+class TestTraining(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.prefix = 'golok_driving_school_management.group_'
+        cls.staff = new_test_user(cls.env, login='school_desk', groups=cls.prefix + 'reception')
+        cls.teacher = new_test_user(cls.env, login='school_teacher', groups=cls.prefix + 'instructor')
+        cls.contact = cls.env['res.partner'].create({'name': 'Sample Learner'})
+        cls.learner = cls.env['golok.driving.learner'].with_user(cls.staff).create({
+            'partner_id': cls.contact.id,
+        })
+
+    def test_learner(self):
+        self.assertTrue(self.learner.reference.startswith('LEA/'))
+        self.contact.name = 'Updated'
+        self.assertEqual(self.learner.name, 'Updated')
+        with self.assertRaises(ValidationError):
+            self.learner.birth_date = fields.Date.today() + timedelta(days=1)
+        self.learner.action_archive()
+        self.assertFalse(self.learner.active)
+        self.assertTrue(self.learner.exists())
+
+    def test_reference(self):
+        with mute_logger('odoo.sql_db'), self.assertRaises(UniqueViolation):
+            self.learner.create({'partner_id': self.contact.id, 'reference': self.learner.reference})
+        with mute_logger('odoo.sql_db'), self.assertRaises(NotNullViolation):
+            self.learner.create({})
+
+    def test_learner_access(self):
+        with self.assertRaises(AccessError):
+            self.learner.with_user(self.teacher).read(['name'])
+        with self.assertRaises(AccessError):
+            self.learner.unlink()
+        branch = self.env['res.company'].create({'name': 'Other School'})
+        other = self.env['golok.driving.learner'].with_company(branch).create({
+            'partner_id': self.contact.id, 'reference': self.learner.reference,
+        })
+        self.assertFalse(self.learner.search([('id', '=', other.id)]))
+
+    def _course(self):
+        service = self.env['product.product'].create({'name': 'Driving lessons', 'type': 'service'})
+        return self.env['golok.driving.package'].create({
+            'name': 'Basic Car', 'code': 'B', 'product_id': service.id, 'lessons': 10,
+            'minutes': 30, 'fee': 5000, 'vehicle_type': 'car', 'transmission': 'manual', 'validity': 90,
+        })
+
+    def test_packages(self):
+        course = self._course()
+        self.assertEqual(course.with_user(self.staff).lessons, 10)
+        with self.assertRaises(AccessError):
+            course.with_user(self.staff).fee = 1
+        goods = self.env['product.product'].create({'name': 'Goods', 'type': 'consu'})
+        for field, value in [('minutes', 0), ('lessons', -1), ('validity', 0), ('fee', -1), ('product_id', goods.id)]:
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                course.write({field: value})
+        course.action_archive()
+        self.assertFalse(course.active)
+
+    def _enroll(self):
+        return self.env['golok.driving.enrollment'].with_user(self.staff).create({
+            'learner_id': self.learner.id, 'package_id': self._course().id,
+        })
+
+    def test_terms(self):
+        record = self._enroll()
+        record.action_confirm()
+        record.with_env(self.env).package_id.write({'fee': 7000, 'lessons': 20})
+        self.assertEqual((record.lessons, record.fee), (10, 5000))
+        self.assertEqual(record.expiry, record.admission + timedelta(days=89))
+        for vals in [{'state': 'completed'}, {'expiry': record.admission}, {'fee': 20}, {'learner_id': False}]:
+            with self.assertRaises(ValidationError):
+                record.write(vals)
+        record.action_cancel()
+        draft = record.browse(record.action_restart()['res_id'])
+        self.assertEqual((record.state, draft.state), ('cancelled', 'draft'))
+        self.assertEqual(self.learner.enrollment_count, 2)
+        self.learner.action_archive()
+        with self.assertRaises(ValidationError):
+            draft.action_confirm()
+
+    def _resources(self):
+        instructor = self.env['golok.driving.instructor'].create({'user_id': self.teacher.id, 'vehicle_type': 'car'})
+        car = self.env['golok.driving.vehicle'].create({
+            'registration': ' Test-01 ', 'vehicle_type': 'car', 'transmission': 'manual',
+        })
+        return instructor, car
+
+    def test_resources(self):
+        instructor, car = self._resources()
+        self.assertEqual(car.registration, 'TEST01')
+        self.assertEqual(instructor.with_user(self.teacher).user_id.id, self.teacher.id)
+        with self.assertRaises(AccessError):
+            car.with_user(self.staff).status = 'maintenance'
+        car.status = 'maintenance'
+        with mute_logger('odoo.sql_db'), self.assertRaises(UniqueViolation):
+            car.copy({'registration': 'test 01'})
+        with self.assertRaises(ValidationError):
+            instructor.experience = -1

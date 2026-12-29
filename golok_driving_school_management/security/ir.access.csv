@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+learner_companies,learner allowed companies,golok.driving.learner,,crud,"[('company_id','in',company_ids)]"
+learner_reception,learner reception,golok.driving.learner,group_reception,cru,
+learner_accountant,learner accountant,golok.driving.learner,group_accountant,r,
+package_companies,package allowed companies,golok.driving.package,,crud,"[('company_id','in',company_ids)]"
+package_manager,package manager,golok.driving.package,group_manager,cru,
+package_reception,package reception,golok.driving.package,group_reception,r,
+package_accountant,package accountant,golok.driving.package,group_accountant,r,
+enrollment_companies,enrollment allowed companies,golok.driving.enrollment,,crud,"[('company_id','in',company_ids)]"
+enrollment_reception,enrollment reception,golok.driving.enrollment,group_reception,cru,
+enrollment_accountant,enrollment accountant,golok.driving.enrollment,group_accountant,r,
+instructor_companies,instructor allowed companies,golok.driving.instructor,,crud,"[('company_id','in',company_ids)]"
+instructor_manager,instructor manager,golok.driving.instructor,group_manager,cru,
+instructor_reception,instructor reception,golok.driving.instructor,group_reception,r,
+instructor_instructor,instructor instructor,golok.driving.instructor,group_instructor,r,"[('user_id','=',user.id)]"
+vehicle_companies,vehicle allowed companies,golok.driving.vehicle,,crud,"[('company_id','in',company_ids)]"
+vehicle_manager,vehicle manager,golok.driving.vehicle,group_manager,cru,
+vehicle_reception,vehicle reception,golok.driving.vehicle,group_reception,r,
+vehicle_instructor,vehicle instructor,golok.driving.vehicle,group_instructor,r,
