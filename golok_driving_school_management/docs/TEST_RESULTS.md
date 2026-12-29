@@ -28,6 +28,26 @@ Counts below are per run from odoo.tests.result. Repeated tests are not addition
 | 11-clean.log | 14 | 0 | 0 |
 | 12-clean.log | 16 | 0 | 0 |
 | 13-clean.log | 17 | 0 | 0 |
+| 14-clean.log | 16 | 0 | 1 |
+| fix14-clean.log | 18 | 0 | 0 |
+| 15-clean.log | 19 | 0 | 0 |
+| 16-clean.log | 20 | 0 | 0 |
+| 17-clean.log | 20 | 0 | 1 |
+| fix17-clean.log | 20 | 0 | 1 |
+| pdf17-clean.log | 21 | 0 | 0 |
+| 18-clean.log | 22 | 0 | 0 |
+| 19-clean.log | 23 | 0 | 0 |
+| 20-clean.log | 25 | 0 | 0 |
+| 21-demo.log | 25 | 1 | 0 |
+| nodemo21-clean.log | 26 | 0 | 0 |
+| fix21-demo.log | 25 | 1 | 0 |
+| seed21-demo.log | 26 | 0 | 0 |
+| fresh21-demo.log | 26 | 0 | 0 |
+| walk21-clean.log | 27 | 0 | 0 |
+| 22-clean.log | 34 | 0 | 1 |
+| regression22-demo.log | 35 | 0 | 0 |
+| fix22-clean.log | 35 | 0 | 0 |
+| uat22-clean.log | 38 | 0 | 0 |
 
 ## Scheduling
 
