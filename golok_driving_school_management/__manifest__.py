@@ -26,7 +26,8 @@
           'views/test.xml',
           'views/certificate.xml',
           'reports/certificate.xml',
-          'views/dashboard.xml'],
+          'views/dashboard.xml',
+          'reports/training.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

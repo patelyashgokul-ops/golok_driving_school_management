@@ -154,3 +154,11 @@ class Installment(models.Model):
                 else:
                     line.status = 'partial' if available > 0 else 'planned'
                 available -= line.amount
+
+
+class FeeReport(models.Model):
+    _inherit = 'golok.driving.enrollment'
+
+    def check_fee_report(self):
+        self._check_billing()
+        return True

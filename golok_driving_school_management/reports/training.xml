@@ -1,0 +1,162 @@
+<odoo>
+    <menuitem id="menu_reports" name="Reports" parent="menu_school" sequence="70"/>
+    <record id="print_progress" model="ir.actions.report">
+        <field name="name">Learner progress</field>
+        <field name="model">golok.driving.enrollment</field>
+        <field name="binding_model_id" ref="model_golok_driving_enrollment"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_driving_school_management.report_progress</field>
+    </record>
+    <menuitem id="report_menu_progress" name="Learner progress" parent="menu_reports" action="action_enrollment" groups="group_reception"/>
+    <template id="report_progress">
+        <html><head><meta charset="UTF-8"/></head><body><main>
+            <div class="article" style="padding:0 22px;font:14px Arial,sans-serif;color:#18283f">
+                <h1 style="font-size:28px;color:#714B67">Learner progress</h1>
+                <p t-if="not docs">No records selected.</p>
+                <t t-foreach="docs.mapped('company_id')" t-as="company">
+                    <h2 style="font-size:19px" t-field="company.name"/>
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:24px">
+                        <thead style="display:table-header-group"><tr>
+                            <th style="padding:6px;background:#edf1f6">Learner</th>
+                            <th style="padding:6px;background:#edf1f6">Course</th>
+                            <th style="padding:6px;background:#edf1f6">Completed</th>
+                            <th style="padding:6px;background:#edf1f6">Remaining</th>
+                            <th style="padding:6px;background:#edf1f6">Progress (%)</th>
+                            <th style="padding:6px;background:#edf1f6">State</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.filtered(lambda d: d.company_id == company)" t-as="o" style="page-break-inside:avoid">
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.learner_id"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.course"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.completed_count"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.remaining"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.progress"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.state"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </main></body></html>
+    </template>
+    <record id="print_summary" model="ir.actions.report">
+        <field name="name">Enrollment summary</field>
+        <field name="model">golok.driving.enrollment</field>
+        <field name="binding_model_id" ref="model_golok_driving_enrollment"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_driving_school_management.report_summary</field>
+    </record>
+    <menuitem id="report_menu_summary" name="Enrollment summary" parent="menu_reports" action="action_enrollment" groups="group_reception"/>
+    <template id="report_summary">
+        <html><head><meta charset="UTF-8"/></head><body><main>
+            <div class="article" style="padding:0 22px;font:14px Arial,sans-serif;color:#18283f">
+                <h1 style="font-size:28px;color:#714B67">Enrollment summary</h1>
+                <p t-if="not docs">No records selected.</p>
+                <t t-foreach="docs.mapped('company_id')" t-as="company">
+                    <h2 style="font-size:19px" t-field="company.name"/>
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:24px">
+                        <thead style="display:table-header-group"><tr>
+                            <th style="padding:6px;background:#edf1f6">Reference</th>
+                            <th style="padding:6px;background:#edf1f6">Learner</th>
+                            <th style="padding:6px;background:#edf1f6">Course</th>
+                            <th style="padding:6px;background:#edf1f6">Admission</th>
+                            <th style="padding:6px;background:#edf1f6">Expiry</th>
+                            <th style="padding:6px;background:#edf1f6">State</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.filtered(lambda d: d.company_id == company)" t-as="o" style="page-break-inside:avoid">
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.reference"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.learner_id"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.course"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.admission"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.expiry"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.state"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </main></body></html>
+    </template>
+    <record id="print_schedule" model="ir.actions.report">
+        <field name="name">Instructor schedule</field>
+        <field name="model">golok.driving.lesson</field>
+        <field name="binding_model_id" ref="model_golok_driving_lesson"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_driving_school_management.report_schedule</field>
+    </record>
+    <menuitem id="report_menu_schedule" name="Instructor schedule" parent="menu_reports" action="action_lesson" groups="group_reception,group_instructor"/>
+    <template id="report_schedule">
+        <html><head><meta charset="UTF-8"/></head><body><main>
+            <div class="article" style="padding:0 22px;font:14px Arial,sans-serif;color:#18283f">
+                <h1 style="font-size:28px;color:#714B67">Instructor schedule</h1>
+                <p t-if="not docs">No records selected.</p>
+                <t t-foreach="docs.mapped('company_id')" t-as="company">
+                    <h2 style="font-size:19px" t-field="company.name"/>
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:24px">
+                        <thead style="display:table-header-group"><tr>
+                            <th style="padding:6px;background:#edf1f6">Instructor</th>
+                            <th style="padding:6px;background:#edf1f6">Start</th>
+                            <th style="padding:6px;background:#edf1f6">Stop</th>
+                            <th style="padding:6px;background:#edf1f6">Vehicle</th>
+                            <th style="padding:6px;background:#edf1f6">Learner</th>
+                            <th style="padding:6px;background:#edf1f6">State</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.filtered(lambda d: d.company_id == company)" t-as="o" style="page-break-inside:avoid">
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.instructor_id"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.start"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.stop"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.vehicle_id"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.learner_name"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.state"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </main></body></html>
+    </template>
+    <record id="print_fees" model="ir.actions.report">
+        <field name="name">Fee summary</field>
+        <field name="model">golok.driving.enrollment</field>
+        <field name="binding_model_id" ref="model_golok_driving_enrollment"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">golok_driving_school_management.report_fees</field>
+    </record>
+    <menuitem id="report_menu_fees" name="Fee summary" parent="menu_reports" action="action_fees" groups="account.group_account_invoice"/>
+    <template id="report_fees">
+        <html><head><meta charset="UTF-8"/></head><body><main>
+            <div class="article" style="padding:0 22px;font:14px Arial,sans-serif;color:#18283f">
+                <h1 style="font-size:28px;color:#714B67">Fee summary</h1>
+                <p t-if="not docs">No records selected.</p>
+                <t t-foreach="docs.mapped('company_id')" t-as="company">
+                    <h2 style="font-size:19px" t-field="company.name"/>
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:24px">
+                        <thead style="display:table-header-group"><tr>
+                            <th style="padding:6px;background:#edf1f6">Reference</th>
+                            <th style="padding:6px;background:#edf1f6">Learner</th>
+                            <th style="padding:6px;background:#edf1f6">Billed</th>
+                            <th style="padding:6px;background:#edf1f6">Settled</th>
+                            <th style="padding:6px;background:#edf1f6">Credits</th>
+                            <th style="padding:6px;background:#edf1f6">Outstanding</th>
+                            <th style="padding:6px;background:#edf1f6">Currency</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.filtered(lambda d: d.company_id == company)" t-as="o" style="page-break-inside:avoid">
+                                <t t-set="permission" t-value="o.check_fee_report()"/>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.reference"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.learner_id"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.billed"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.settled"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.credits"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.outstanding"/></td>
+                                <td style="border-bottom:1px solid #dee3e8;padding:7px"><span t-field="o.currency_id"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </main></body></html>
+    </template>
+</odoo>

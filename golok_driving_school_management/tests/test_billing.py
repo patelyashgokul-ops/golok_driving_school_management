@@ -53,3 +53,8 @@ class TestBilling(AccountTestInvoicingCommon):
         self.pay_with_statement_line(invoice, bank.id, today, 2000)
         self.assertEqual(c.outstanding, 0)
         self.assertEqual(c.installment_ids.mapped('status'), ['settled', 'settled'])
+
+    def test_statement(self):
+        html, kind = self.env['ir.actions.report']._render_qweb_html(
+            'golok_driving_school_management.print_fees', self.contract.ids)
+        self.assertIn(self.contract.reference.encode(), html)

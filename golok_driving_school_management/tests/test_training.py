@@ -314,3 +314,12 @@ class TestTraining(TransactionCase):
         self.assertFalse(teacher.operations)
         with self.assertRaises(AccessError):
             teacher.with_context(metric='balance').action_details()
+
+    def test_reports(self):
+        lessons = self._ten()
+        reports = self.env['ir.actions.report'].with_user(self.staff)
+        for name, records in [('summary', lessons.enrollment_id), ('progress', lessons.enrollment_id), ('schedule', lessons)]:
+            html, kind = reports._render_qweb_html('golok_driving_school_management.print_' + name,
+                                                   records.ids)
+            self.assertIn(b'Sample Learner', html)
+            self.assertEqual(kind, 'html')
