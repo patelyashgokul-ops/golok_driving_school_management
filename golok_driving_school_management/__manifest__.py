@@ -22,7 +22,8 @@
           'wizard/schedule.xml',
           'views/skill.xml',
           'views/assessment.xml',
-          'data/skills.xml'],
+          'data/skills.xml',
+          'views/test.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

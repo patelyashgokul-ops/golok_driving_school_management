@@ -243,3 +243,28 @@ class TestTraining(TransactionCase):
             scores.create(dict(vals, score=5))
         with self.assertRaises(AccessError):
             score.write({'score': 3})
+
+    def _passed(self):
+        lessons = self._ten()
+        exam = self.env['golok.driving.test']
+        values = dict(enrollment_id=lessons.enrollment_id.id, instructor_id=lessons.instructor_id.id,
+                      scheduled=lessons[-1].stop)
+        with self.assertRaises(ValidationError):
+            exam.create(values)
+        lessons.action_complete()
+        one = exam.create(values)
+        one.marks = 55
+        one.action_result()
+        self.assertEqual(one.result, 'failed')
+        with self.assertRaises(ValidationError):
+            one.marks = 99
+        two = exam.create(dict(values, scheduled=one.scheduled + timedelta(days=1)))
+        with self.assertRaises(ValidationError):
+            two.marks = 101
+        two.with_user(self.teacher).marks = 85
+        two.with_user(self.teacher).action_result()
+        self.assertEqual((two.attempt, two.result), (2, 'passed'))
+        return two.enrollment_id
+
+    def test_attempts(self):
+        self._passed()

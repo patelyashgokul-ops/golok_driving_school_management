@@ -41,3 +41,7 @@ assessment_instructor,assessment instructor,golok.driving.assessment,group_instr
 fee_installment_companies,fee.installment allowed companies,golok.driving.fee.installment,,crud,"[('company_id','in',company_ids)]"
 fee_installment_manager,fee.installment manager,golok.driving.fee.installment,group_manager,cru,
 fee_installment_accountant,fee.installment accountant,golok.driving.fee.installment,group_accountant,cru,
+test_companies,test allowed companies,golok.driving.test,,crud,"[('company_id','in',company_ids)]"
+test_reception,test reception,golok.driving.test,group_reception,cr,
+test_manager,test manager,golok.driving.test,group_manager,cru,
+test_instructor,test instructor,golok.driving.test,group_instructor,ru,"[('instructor_id.user_id','=',user.id)]"
