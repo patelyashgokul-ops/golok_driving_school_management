@@ -1,6 +1,6 @@
 # Runtime checks — 2026-12-29
 
-Odoo Server 20.0, Python 3.14.6 in project virtual environment, PostgreSQL 18.4 on Windows. Local source release 20.0 final, source commit unavailable. Two isolated databases created from template0. Both accepted connections. No existing database was selected.
+Odoo Server 20.0, Python 3.14.6 in project virtual environment, PostgreSQL 18.4 on Windows. Local source release 20.0 final, source commit unavailable. Three isolated databases created from template0 for clean, demo and extracted-archive checks. No existing database was selected.
 
 Commands below use placeholders for the local configuration, isolated data directory and loopback test port. Initial database bootstrap runs discovered zero module tests. Those runs were excluded and the explicit install flag was supplied again.
 
@@ -48,6 +48,7 @@ Counts below are per run from odoo.tests.result. Repeated tests are not addition
 | regression22-demo.log | 35 | 0 | 0 |
 | fix22-clean.log | 35 | 0 | 0 |
 | uat22-clean.log | 38 | 0 | 0 |
+| 23-clean.log | 38 | 0 | 0 |
 
 ## Scheduling
 
@@ -56,3 +57,14 @@ Step 09 initially failed when repeated inputs retained a generated reference. Th
 A single school guard row serializes booking mutations across companies. This favors consistency over throughput. Load testing remains necessary. A scheduled or started lesson reserves capacity. Completion consumes it. No-show or cancellation frees it. Reschedule preserves its identity. Set explicit open windows for both resources. Blocked intervals override them. Use company contact timezone or UTC. Supplied credential or document expiry dates are enforced, missing dates are allowed.
 
 The server reports missing optional markdown2 for mail rendering. This is a development build. Independent UAT, visual review and release checks remain separate from automated test totals.
+
+## Interpretation and reruns
+
+- Step 14 required assigning the test accountant the separate school manager role to configure a course. Step 17 corrected the internal graduation transition. A stalled PDF renderer was stopped and rendering retried with a dedicated loopback Odoo asset server. The test environment needs the wkhtmltopdf binary, its Odoo engine and reachable assets.
+- Both initial Step 21 upgrade checks detected missing fixtures. The seed21 run recorded a demo loader error that Odoo handled by disabling demo data. Its green test count is invalid as demo evidence. The corrected fresh installation loaded 217 external identifiers, compared with zero in the clean database. The later upgrade preserved demo enrollments and lesson history. A stronger assertion checks the base demo flag. The final source also seeds four driving skills for new demo schools.
+- Step 22 uncovered stale invoice state before replacement. Explicitly flushing the cancellation resolved the duplicate-index error. A similar flush before retest creation was verified using two attempts in one transaction. The 38-test suite includes INR settlements, refunds via reversal, failed and successful tests, attendance, access checks and rendered certificates.
+- The standalone concurrency harness later covered two additional contests. Both invoice requests returned the same record and one certificate was issued. Expected PostgreSQL serialization conflicts were retried in fresh transactions. The harness writes synthetic records only in disposable test databases.
+- A local Chromium session opened the school menu, dashboard, learner drilldown and calendar, verified the conflict dialog, and captured the real user interface at 1920 × 1080. The dashboard was also checked at 390 × 844. The screens show fictional data including additional records produced for the screenshots. Four other report PDFs and the certificate were rendered and visually inspected.
+- The UAT register links 109 applicable checks to evidence and marks one optional kanban view inapplicable. These are evidence mappings across multiple checks per test. They do not represent 109 independent automated tests. Calendar edits were checked through the same server write path. Browser drag gestures and the full role permutation matrix still warrant manual review.
+- Step 24 timing on one local disposable run with 100 synthetic lessons took 2.101 s for batch scheduling, 0.007 s for a calendar data query, 0.220 s for a dashboard metrics read and 5.960 s for a four-page schedule PDF. The fixture was rolled back. This was a smoke check without a production load target.
+
