@@ -134,3 +134,39 @@ class TestTraining(TransactionCase):
         self.assertEqual(lesson.with_user(self.teacher).learner_name, self.contact.name)
         lesson.action_cancel()
         self.assertEqual(lesson.state, 'cancelled')
+
+    def test_conflicts(self):
+        vals = self._booking()
+        model = self.env['golok.driving.lesson'].with_user(self.staff)
+        first = model.create(vals)
+        for delta in (0, 1, 29):
+            with self.assertRaises(ValidationError):
+                model.create(self._shift(vals, delta))
+        second = model.create(self._shift(vals, 30))
+        with self.assertRaises(ValidationError):
+            second.start = first.start
+        with self.assertRaises(ValidationError):
+            first.with_env(self.env).vehicle_id.status = 'maintenance'
+        with self.assertRaises(ValidationError):
+            self.env['golok.driving.availability'].create({
+                'vehicle_id': vals['vehicle_id'], 'blocked': True, 'start': first.start, 'stop': second.stop,
+            })
+        with self.assertRaises(ValidationError):
+            first.enrollment_id.action_cancel()
+        first.action_cancel()
+        model.create(vals)
+        with self.assertRaises(ValidationError):
+            model.create([self._shift(vals, 60), self._shift(vals, 65)])
+        self.assertEqual(model.search_count([('enrollment_id', '=', vals['enrollment_id'])]), 3)
+
+    @staticmethod
+    def _shift(vals, minutes):
+        delta = timedelta(minutes=minutes)
+        return dict(vals, start=vals['start'] + delta, stop=vals['stop'] + delta)
+
+    def test_capacity(self):
+        vals = self._booking()
+        model = self.env['golok.driving.lesson'].with_user(self.staff)
+        model.create([self._shift(vals, 30 * i) for i in range(10)])
+        with self.assertRaises(ValidationError):
+            model.create(self._shift(vals, 300))

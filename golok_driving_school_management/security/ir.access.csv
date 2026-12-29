@@ -23,3 +23,4 @@ availability_reception,availability reception,golok.driving.availability,group_r
 lesson_companies,lesson allowed companies,golok.driving.lesson,,crud,"[('company_id','in',company_ids)]"
 lesson_reception,lesson reception,golok.driving.lesson,group_reception,cru,
 lesson_instructor,lesson instructor,golok.driving.lesson,group_instructor,r,"[('instructor_id.user_id','=',user.id)]"
+guard_admin,Read guard,golok.driving.guard,group_admin,r,

@@ -3,3 +3,4 @@ from . import package
 from . import enrollment
 from . import resources
 from . import lesson
+from . import booking

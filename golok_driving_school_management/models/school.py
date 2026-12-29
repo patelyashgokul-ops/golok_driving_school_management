@@ -26,6 +26,7 @@ class NumberedRecord(models.AbstractModel):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [dict(values) for values in vals_list]
         self.check_access('create')
         default = self.default_get(['company_id']).get('company_id')
         for vals in vals_list:
@@ -62,3 +63,4 @@ class Learner(models.Model):
             learner.partner_id.check_access('read')
             if not learner.name or (learner.birth_date and learner.birth_date > fields.Date.today()):
                 raise ValidationError(self.env._('Check the contact name and date of birth.'))
+

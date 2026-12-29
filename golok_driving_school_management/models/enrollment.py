@@ -35,6 +35,7 @@ class Enrollment(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [dict(values) for values in vals_list]
         for vals in vals_list:
             if vals.get('state', 'draft') != 'draft' or (self._protected - {'state'}) & vals.keys():
                 raise ValidationError(self.env._('Confirm a draft to set training terms.'))
@@ -95,3 +96,4 @@ class Learner(models.Model):
                 'res_model': 'golok.driving.enrollment', 'view_mode': 'list,form',
                 'domain': [('learner_id', '=', self.id)],
                 'context': {'default_learner_id': self.id, 'default_company_id': self.company_id.id}}
+

@@ -58,7 +58,9 @@ class Vehicle(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [dict(values) for values in vals_list]
         return super().create([self._normalize(vals) for vals in vals_list])
 
     def write(self, vals):
         return super().write(self._normalize(dict(vals)))
+

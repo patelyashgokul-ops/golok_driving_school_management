@@ -54,6 +54,7 @@ class Lesson(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [dict(values) for values in vals_list]
         for vals in vals_list:
             if vals.get('state', 'scheduled') not in ('draft', 'scheduled') or vals.get('attendance', 'pending') != 'pending':
                 raise ValidationError(self.env._('Create a draft or scheduled lesson.'))
@@ -112,3 +113,4 @@ class Lesson(models.Model):
 
     def action_cancel(self):
         self._transition(('scheduled', 'draft'), 'cancelled')
+

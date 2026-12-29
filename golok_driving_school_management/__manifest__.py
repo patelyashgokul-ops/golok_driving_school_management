@@ -17,7 +17,8 @@
           'views/instructor.xml',
           'views/vehicle.xml',
           'views/availability.xml',
-          'views/lesson.xml'],
+          'views/lesson.xml',
+          'data/guard.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

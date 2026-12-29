@@ -1,0 +1,5 @@
+<odoo noupdate="1">
+    <record id="booking_guard" model="golok.driving.guard">
+        <field name="name">School scheduling</field>
+    </record>
+</odoo>
