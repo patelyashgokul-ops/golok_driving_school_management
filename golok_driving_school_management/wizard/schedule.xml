@@ -1,0 +1,42 @@
+<odoo>
+    <record id="schedule_form" model="ir.ui.view">
+        <field name="name">golok.driving.schedule.form</field>
+        <field name="model">golok.driving.schedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="company_id"/><field name="enrollment_id"/>
+                    <field name="instructor_id"/><field name="vehicle_id"/>
+                    <field name="start"/><field name="count"/><field name="interval"/><field name="weekdays"/>
+                </group>
+                <footer>
+                    <button name="action_book" type="object" string="Book lessons" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="schedule_action" model="ir.actions.act_window">
+        <field name="name">Schedule lessons</field>
+        <field name="res_model">golok.driving.schedule</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_schedule" parent="menu_training" action="schedule_action"/>
+    <record id="reschedule_form" model="ir.ui.view">
+        <field name="name">golok.driving.reschedule.form</field>
+        <field name="model">golok.driving.reschedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="lesson_id" readonly="1"/><field name="instructor_id"/>
+                    <field name="vehicle_id"/><field name="start"/><field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Reschedule" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

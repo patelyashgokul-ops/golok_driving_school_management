@@ -20,6 +20,7 @@
 
             <sheet>
                 <div class="oe_button_box" name="button_box">
+                    <button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/>
                     <button name="action_enrollments" type="object" class="oe_stat_button" icon="fa-graduation-cap">
                         <field name="enrollment_count" widget="statinfo" string="Enrollments"/>
                     </button>

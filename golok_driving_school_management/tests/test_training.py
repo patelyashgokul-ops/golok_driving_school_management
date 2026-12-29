@@ -170,3 +170,61 @@ class TestTraining(TransactionCase):
         model.create([self._shift(vals, 30 * i) for i in range(10)])
         with self.assertRaises(ValidationError):
             model.create(self._shift(vals, 300))
+
+    def test_bulk(self):
+        vals = self._booking()
+        vals.pop('stop')
+        wizard = self.env['golok.driving.schedule'].with_user(self.staff).create(
+            dict(vals, count=10, interval=0, weekdays=False))
+        ids = wizard.action_book()['domain'][0][2]
+        self.assertEqual(len(ids), 10)
+        with self.assertRaises(ValidationError):
+            wizard.action_book()
+        wizard.count = 11
+        with self.assertRaises(ValidationError):
+            wizard.action_book()
+
+    def test_reschedule(self):
+        vals = self._booking()
+        model = self.env['golok.driving.lesson'].with_user(self.staff)
+        lessons = model.create([self._shift(vals, 30 * i) for i in range(10)])
+        for index in (3, 6):
+            lesson = lessons[index]
+            before = lesson.start
+            wizard = self.env['golok.driving.reschedule'].with_user(self.staff).with_context(
+                lesson.action_reschedule()['context']).create({'reason': 'Time change'})
+            wizard.start = lessons[0].start
+            with self.assertRaises(ValidationError):
+                wizard.action_apply()
+            self.assertEqual(lesson.start, before)
+            wizard.start = before + timedelta(hours=6)
+            wizard.action_apply()
+            self.assertEqual(lesson.change_count, 1)
+            self.assertEqual(lesson.history_ids.old_start, before)
+            with self.assertRaises(AccessError):
+                lesson.history_ids.write({'reason': 'Edited'})
+        self.assertEqual(model.search_count([('enrollment_id', '=', vals['enrollment_id'])]), 10)
+
+    def _ten(self):
+        vals = self._booking()
+        model = self.env['golok.driving.lesson'].with_user(self.staff)
+        return model.create([self._shift(vals, 30 * i) for i in range(10)])
+
+    def test_progress(self):
+        lessons = self._ten()
+        enrollment = lessons.enrollment_id
+        lessons[:6].with_user(self.teacher).action_complete()
+        self.assertEqual((enrollment.progress, enrollment.remaining, enrollment.unbooked), (60, 4, 0))
+        with self.assertRaises(ValidationError):
+            lessons[0].action_complete()
+        with self.assertRaises(ValidationError):
+            lessons[6].write({'state': 'completed'})
+        lessons[6:].action_start()
+        lessons[6:].action_complete()
+        self.assertEqual((enrollment.state, enrollment.progress), ('ready_for_test', 100))
+
+    def test_no_show(self):
+        lessons = self._ten()
+        lessons[0].action_no_show()
+        lessons[1].action_cancel()
+        self.assertEqual((lessons.enrollment_id.remaining, lessons.enrollment_id.unbooked), (10, 2))

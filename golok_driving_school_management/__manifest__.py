@@ -18,7 +18,8 @@
           'views/vehicle.xml',
           'views/availability.xml',
           'views/lesson.xml',
-          'data/guard.xml'],
+          'data/guard.xml',
+          'wizard/schedule.xml'],
  'application': True,
  'installable': True,
  'auto_install': False}

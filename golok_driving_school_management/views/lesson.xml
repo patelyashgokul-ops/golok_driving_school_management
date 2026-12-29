@@ -20,8 +20,12 @@
         <field name="arch" type="xml">
             <form>
             <header>
-                <button name="action_schedule" type="object" string="Schedule" invisible="state != 'draft'"/>
-                <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft','scheduled')"/>
+                <button name="action_start" type="object" string="Start" invisible="state != 'scheduled'"/>
+                <button name="action_complete" type="object" string="Complete" class="btn-primary" invisible="state not in ('scheduled','in_progress')"/>
+                <button name="action_no_show" type="object" string="No show" invisible="state != 'scheduled'"/>
+                <button name="action_reschedule" type="object" string="Reschedule" invisible="state != 'scheduled'" groups="golok_driving_school_management.group_reception"/>
+                <button name="action_schedule" groups="golok_driving_school_management.group_reception" type="object" string="Schedule" invisible="state != 'draft'"/>
+                <button name="action_cancel" groups="golok_driving_school_management.group_reception" type="object" string="Cancel" invisible="state not in ('draft','scheduled')"/>
                 <field name="state" widget="statusbar"/>
             </header>
             <sheet>
@@ -34,6 +38,13 @@
                         <field name="stop" readonly="id and state != 'draft'"/><field name="attendance"/></group>
                 </group>
                 <field name="notes"/>
+                <group groups="golok_driving_school_management.group_reception">
+                    <field name="change_count"/>
+                    <field name="history_ids" readonly="1">
+                        <list><field name="old_start"/><field name="new_start"/><field name="reason"/>
+                            <field name="create_uid"/><field name="create_date"/></list>
+                    </field>
+                </group>
             </sheet>
             </form>
         </field>

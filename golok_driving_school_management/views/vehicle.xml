@@ -21,6 +21,7 @@
             <form>
 
             <sheet>
+                <div name="button_box" class="oe_button_box"><button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/></div>
                 <group>
                     <field name="registration"/>
                     <field name="brand"/>

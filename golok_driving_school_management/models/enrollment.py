@@ -63,6 +63,28 @@ class Enrollment(models.Model):
                           expiry=record.admission + timedelta(days=package.validity - 1))
             super(Enrollment, record).write(values)
 
+    lesson_ids = fields.One2many('golok.driving.lesson', 'enrollment_id', readonly=True)
+    completed_count = fields.Integer(compute='_progress', compute_sudo=True)
+    remaining = fields.Integer(compute='_progress', compute_sudo=True)
+    unbooked = fields.Integer(compute='_progress', compute_sudo=True)
+    progress = fields.Float(compute='_progress', compute_sudo=True)
+
+    @api.depends('lesson_ids.state', 'lessons')
+    def _progress(self):
+        for record in self:
+            states = record.lesson_ids.mapped('state')
+            done = states.count('completed')
+            record.completed_count = done
+            record.remaining = record.lessons - done
+            record.unbooked = record.remaining - states.count('scheduled') - states.count('in_progress')
+            record.progress = 100 * done / record.lessons if record.lessons else 0
+
+    def _advance(self):
+        for r in self:
+            if r.state in ('confirmed', 'in_progress'):
+                state = 'in_progress' if r.remaining else ('ready_for_test' if r.test_required else 'completed')
+                super(Enrollment, r).write({'state': state})
+
     def action_cancel(self):
         self.check_access('write')
         if any(r.state in ('cancelled', 'completed') for r in self):
@@ -96,4 +118,3 @@ class Learner(models.Model):
                 'res_model': 'golok.driving.enrollment', 'view_mode': 'list,form',
                 'domain': [('learner_id', '=', self.id)],
                 'context': {'default_learner_id': self.id, 'default_company_id': self.company_id.id}}
-

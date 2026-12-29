@@ -26,6 +26,7 @@
                 <field name="state" widget="statusbar"/>
             </header>
             <sheet>
+                <div name="button_box" class="oe_button_box"><button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/></div>
                 <group>
                     <group>
                         <field name="reference"/><field name="company_id" readonly="id"/>
@@ -38,6 +39,10 @@
                         <field name="transmission"/><field name="lessons"/><field name="minutes"/>
                         <field name="test_required"/><field name="product_id"/><field name="currency_id"/><field name="fee"/>
                     </group>
+                </group>
+                <group string="Training progress" invisible="not course">
+                    <field name="completed_count"/><field name="remaining"/><field name="unbooked"/>
+                    <field name="progress" widget="progressbar"/>
                 </group>
             </sheet>
             </form>
