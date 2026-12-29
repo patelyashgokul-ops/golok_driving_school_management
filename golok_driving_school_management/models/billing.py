@@ -71,6 +71,7 @@ class Billing(models.Model):
             if self.state in ('draft', 'cancelled') or self.product_id.type != 'service' or not self.product_id.active:
                 raise ValidationError(self.env._('Confirm the course and check its service product first.'))
             self.env['account.move'].check_access('create')
+            self.invoice_ids.flush_recordset(['state'])
             self.env['golok.driving.guard']._serialize()
             invoices = self.env['account.move'].with_company(self.company_id).create({
                 'move_type': 'out_invoice', 'partner_id': self.learner_id.partner_id.id,
@@ -165,3 +166,4 @@ class FeeReport(models.Model):
     def check_fee_report(self):
         self._check_billing()
         return True
+

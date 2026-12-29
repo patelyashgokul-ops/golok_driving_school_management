@@ -26,7 +26,7 @@ def exercise(env):
         model('availability').create({key: obj.id, 'start': start, 'stop': start + timedelta(hours=10)})
     for index in range(2):
         course = model('package').create(dict(name=token, code=token+str(index), product_id=product.id,
-            vehicle_type='car', transmission='manual', fee=100, validity=10, lessons=2-index, minutes=30))
+            vehicle_type='car', transmission='manual', fee=100, validity=3650, lessons=2-index, minutes=30))
         contact = env['res.partner'].create({'name': token})
         learner = model('learner').create({'partner_id': contact.id})
         record = model('enrollment').create({'learner_id': learner.id, 'package_id': course.id})
@@ -63,6 +63,47 @@ def exercise(env):
         assert model('lesson').search_count([('enrollment_id', '=', record.id)]) == 1
 
 
+
+    record.lesson_ids.action_complete()
+    exam = model('test').create(dict(enrollment_id=record.id, instructor_id=teacher.id,
+                                     scheduled=start + timedelta(hours=8), marks=85))
+    exam.action_result()
+    env.cr.commit()
+    for target in ('invoice', 'certificate'):
+        sync = Barrier(2, timeout=60)
+
+        def issue(_):
+            for retry in range(2):
+                try:
+                    with registry.cursor() as cr:
+                        worker = api.Environment(cr, uid, {})
+                        cr.execute('SELECT txid_current_snapshot()')
+                        if not retry:
+                            sync.wait()
+                        if target == 'invoice':
+                            result = worker[record._name].browse(record.id).action_invoice()['res_id']
+                        else:
+                            result = worker['golok.driving.certificate'].create({'enrollment_id': record.id}).id
+                        cr.commit()
+                        return result
+                except SerializationFailure:
+                    if retry:
+                        raise
+                except ValidationError as exc:
+                    if target != 'certificate' or 'existing certificates' not in str(exc):
+                        raise
+                    return None
+
+        with ThreadPoolExecutor(2) as pool:
+            results = list(pool.map(issue, [0, 1]))
+        print(target, results, flush=True)
+        env.cr.rollback()
+        if target == 'invoice':
+            assert results[0] == results[1] and len(record.invoice_ids) == 1
+        else:
+            assert results.count(None) == 1
+            assert model('certificate').search_count([('enrollment_id', '=', record.id)]) == 1
+
+
 if __name__ == '__main__':
     exercise(env)
-
