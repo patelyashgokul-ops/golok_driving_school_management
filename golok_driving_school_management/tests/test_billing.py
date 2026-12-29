@@ -7,6 +7,7 @@ class TestBilling(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env.user.sudo().write({'group_ids': [Command.link(cls.env.ref('golok_driving_school_management.group_manager').id)]})
         product = cls.env['product.product'].create({
             'name': 'Lessons', 'type': 'service', 'taxes_id': [Command.clear()],
             'property_account_income_id': cls.company_data['default_account_revenue'].id,
@@ -31,3 +32,4 @@ class TestBilling(AccountTestInvoicingCommon):
             invoice.action_post()
         invoice.action_post()
         self.assertEqual(invoice.state, 'posted')
+
