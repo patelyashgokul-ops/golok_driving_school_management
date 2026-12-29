@@ -33,4 +33,5 @@
  'installable': True,
  'auto_install': False,
  'demo': ['demo/demo.xml'],
- 'images': ['static/description/banner.png']}
+ 'live_test_url': 'https://mail.google.com/mail/?view=cm&fs=1&to=patelyash.gokul%40gmail.com&su=Schedule%20Demo%20-%20Driving%20School%20Management%20System',
+ 'images': ['static/description/banner.gif']}

@@ -1,82 +1,388 @@
-<section class="container" style="max-width:1140px;color:#18283f">
-    <img src="banner.png" class="img-fluid w-100" alt="Golok Driving School Management System"/>
-    <h1 class="my-4">Driving School Management System | Learners, Lessons, Vehicles &amp; Fees</h1>
-    <p>Run a driving academy in Odoo Community. Manage registration, instructor and vehicle scheduling, attendance, fees and practical tests in one application.</p>
-    <p>Designed for internal school staff. Customer invoices use Odoo Accounting. The school configures service products, taxes, journals, currencies and working hours.</p>
-    <section class="my-5">
-        <h2 style="color:#714b67">See the day at a glance</h2>
-        <p>Open the learner list, check vehicles available now and see which tests are pending.</p>
-        <img src="dashboard.png" alt="See the day at a glance" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Register a learner</h2>
-        <p>Link a contact and keep prior enrollments when a learner returns.</p>
-        <img src="learner.png" alt="Register a learner" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Set the terms</h2>
-        <p>Choose a lesson length, vehicle type, transmission, validity period and service product.</p>
-        <img src="packages.png" alt="Set the terms" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Confirm an agreement</h2>
-        <p>Store the agreed fee and training hours independently of later package edits.</p>
-        <img src="enrollment.png" alt="Confirm an agreement" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Assign an instructor</h2>
-        <p>Link each instructor to an internal user and set compatible vehicle types.</p>
-        <img src="instructors.png" alt="Assign an instructor" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Manage the fleet</h2>
-        <p>Record registrations, document dates and maintenance status.</p>
-        <img src="vehicles.png" alt="Manage the fleet" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Plan the working week</h2>
-        <p>Use the driving lesson scheduler to book individual lessons or a whole batch.</p>
-        <img src="calendarweek.png" alt="Plan the working week" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Catch booking conflicts</h2>
-        <p>The server checks overlaps for the learner, instructor and vehicle.</p>
-        <img src="conflict.png" alt="Catch booking conflicts" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Move a lesson</h2>
-        <p>Record the reason and preserve the previous time and resource assignment.</p>
-        <img src="reschedule.png" alt="Move a lesson" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Track attendance</h2>
-        <p>Only completed lessons count toward training progress.</p>
-        <img src="progress.png" alt="Track attendance" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Follow the money</h2>
-        <p>Create one customer invoice per agreement and check planned installments against reconciled amounts.</p>
-        <img src="fees.png" alt="Follow the money" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Keep every attempt</h2>
-        <p>Record a score and passing threshold for each internal test.</p>
-        <img src="tests.png" alt="Keep every attempt" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Issue a training certificate</h2>
-        <p>Print an eligible learner’s certificate and retain the history of revoked copies.</p>
-        <img src="certificate.png" alt="Issue a training certificate" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Print selected records</h2>
-        <p>Filter enrollments or lessons and use the Print menu for progress, fee and schedule reports.</p>
-        <img src="reports.png" alt="Print selected records" class="img-fluid w-100 border rounded"/>
-    </section>
-    <section class="my-5">
-        <h2 style="color:#714b67">Choose the skills to assess</h2>
-        <p>Score practical skills from one to five during or after a lesson.</p>
-        <img src="configuration.png" alt="Choose the skills to assess" class="img-fluid w-100 border rounded"/>
-    </section>
-    <p>Illustrations use fictional training data. Certificates document school training only. The application does not issue government driving licences. RTO integration, GPS tracking, a learner portal, a separate mobile app and external integrations are outside its scope.</p>
+<!-- Odoo Apps description fragment. The marketplace supplies the Bootstrap grid and page chrome. -->
+<div id="golok-driving-school" style="color:#596477;background-color:#FFFFFF;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:1.6;">
+<section aria-label="Product overview" style="background-color:#0C192A;color:#D2DBE5;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<div class="row align-items-center" style="margin:0;">
+<div class="col-12 col-lg-5" style="padding:0 12px 24px;">
+<p style="margin:0 0 28px;color:#FFFFFF;font-size:13px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;"><span style="padding-bottom:8px;border-bottom:2px solid #D5A85F;">GOLOK TECHNOLOGY</span></p>
+<p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">DRIVING SCHOOL SOFTWARE</p>
+<h1 style="margin:0 0 16px;color:#FFFFFF;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(38px,4.6vw,60px);font-weight:400;line-height:1.03;overflow-wrap:anywhere;">Driving School Management System</h1>
+<p style="margin:0 0 14px;color:#FFFFFF;font-size:19px;line-height:1.4;overflow-wrap:anywhere;"><strong>Enroll learners. Schedule lessons. Track fees.</strong></p>
+<p style="margin:0 0 14px;max-width:430px;overflow-wrap:anywhere;">Book a car and instructor together, record each lesson and check what the learner still owes in Odoo.</p>
+<p style="margin:20px 0 0;overflow-wrap:anywhere;">
+<a class="d-inline-block" href="mailto:patelyash.gokul@gmail.com?subject=Driving%20School%20Management%20System%20-%20Demo%20Request" style="padding:10px 16px;color:#E4B875;background-color:#10263E;border:1px solid #D5A85F;border-radius:6px;font-size:14px;font-weight:700;text-decoration:underline;">Request a Demo</a>
+</p>
+<p style="margin:20px 0 0;font-size:11px;font-weight:700;letter-spacing:1px;color:#E4B875;overflow-wrap:anywhere;"><span class="d-inline-block mr-2 mb-2" style="padding:5px 8px;border:1px solid #4A5360;border-radius:4px;">LESSON PLANNING</span> <span class="d-inline-block mb-2" style="padding:5px 8px;border:1px solid #4A5360;border-radius:4px;">FEE TRACKING</span></p>
+</div><div class="col-12 col-lg-7" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:clamp(10px,2vw,22px);background-color:#10263E;border:1px solid #3B4B60;border-radius:14px;">
+<p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">DRIVING SCHOOL / ODOO 20</p>
+<a aria-label="Open full size: Driving School Management System - enroll learners, schedule lessons and track fees" class="d-block" href="banner.gif"><img alt="Driving School Management System - enroll learners, schedule lessons and track fees" class="img-fluid w-100 d-block" src="banner.gif" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="margin-top:14px;padding-top:12px;border-top:1px solid #3B4B60;font-size:14px;color:#D2DBE5;"><strong style="color:#FFFFFF;">Basic Car</strong> - Follow a learner from enrollment to the final payment.</figcaption>
+</figure>
+</div>
+</div>
+<div style="margin:22px 10px 0;border-top:1px solid #455263;">
+<div class="row" style="margin:0;">
+<div class="col-4" style="padding:15px 2px 0;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;"><span style="color:#E4B875;">01</span> ENROLL</div>
+<div class="col-4" style="padding:15px 2px 0;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;"><span style="color:#E4B875;">02</span> BOOK</div>
+<div class="col-4" style="padding:15px 2px 0;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;"><span style="color:#E4B875;">03</span> TRACK</div>
+</div>
+</div>
+</div>
 </section>
+<section aria-label="The challenge" style="background-color:#FFFFFF;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">THE CHALLENGE</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">Can this lesson go ahead?</h2>
+<p style="margin:0 0 14px;max-width:650px;font-size:18px;margin-bottom:27px;overflow-wrap:anywhere;">A learner wants a new time. The instructor is free, but another class has already booked the car.</p>
+<div class="row" style="margin:0;">
+<div class="col-12 col-md-6" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FBF0ED;border:1px solid #E7C9C4;border-radius:12px;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">With separate calendars</h3>
+<ul style="margin:0;padding-left:21px;">
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Reception checks the car and instructor separately.</li>
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">A changed time can get lost in a message.</li>
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Instructors have to ask how many lessons remain.</li>
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Staff check receipts to work out the balance.</li>
+</ul>
+</div>
+</div><div class="col-12 col-md-6" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#EAF4EE;border:1px solid #C5DECF;border-radius:12px;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">With Driving School</h3>
+<ul style="margin:0;padding-left:21px;">
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Check the learner, instructor and vehicle for overlaps.</li>
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Keep the old and new times in the rescheduling history.</li>
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Review completed lessons against the course package.</li>
+<li style="margin-bottom:7px;overflow-wrap:anywhere;">Check the balance against reconciled invoice payments.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Features" style="background-color:#F3F0E9;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">BUILT FOR DRIVING SCHOOLS</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">What your team can manage</h2>
+<div class="row" style="margin:0;">
+<div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;overflow-wrap:anywhere;"> 01</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Learner records</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Link an Odoo contact to a learner and keep their enrollments together.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;overflow-wrap:anywhere;"> 02</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Course packages</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Set the fee, lesson count and duration. Confirmation preserves the agreed terms for each enrollment.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;overflow-wrap:anywhere;"> 03</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Lesson scheduling</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Book multiple lessons at once. Check instructor and vehicle availability before confirming a slot.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;overflow-wrap:anywhere;"> 04</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Attendance and skills</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Record attendance, mark completed lessons and assess practical skills during training.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;overflow-wrap:anywhere;"> 05</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Fees and installments</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Create an Odoo invoice from the enrollment, plan installments and review the outstanding amount.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-4" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 15px;color:#79531E;font-size:13px;font-weight:700;overflow-wrap:anywhere;"> 06</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Tests and certificates</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Keep each internal test attempt, record retests and print a training certificate for eligible learners.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Product experience" style="background-color:#0C192A;color:#D2DBE5;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">THE PRODUCT EXPERIENCE</p>
+<h2 style="margin:0 0 22px;color:#FFFFFF;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">Inside the driving school</h2>
+<p style="margin:0 0 14px;margin-bottom:24px;overflow-wrap:anywhere;">Select a screenshot to see the full Odoo screen with sample data.</p>
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Start with the school dashboard in Odoo" class="d-block" href="dashboard.png"><img alt="Start with the school dashboard in Odoo" class="img-fluid w-100 d-block" src="dashboard.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Start with the school dashboard</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Check active learners, instructors, vehicle availability and outstanding fees.</p>
+</figcaption>
+</figure>
+<div style="margin-top:20px;">
+<div class="row" style="margin:0;">
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Register a learner in Odoo" class="d-block" href="learner.png"><img alt="Register a learner in Odoo" class="img-fluid w-100 d-block" src="learner.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Register a learner</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Review learner details before creating an enrollment.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Compare course packages in Odoo" class="d-block" href="packages.png"><img alt="Compare course packages in Odoo" class="img-fluid w-100 d-block" src="packages.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Compare course packages</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Check the lesson count, duration and price for each course.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Review the enrollment in Odoo" class="d-block" href="enrollment.png"><img alt="Review the enrollment in Odoo" class="img-fluid w-100 d-block" src="enrollment.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Review the enrollment</h3>
+<p style="margin:0;overflow-wrap:anywhere;">See the terms and progress for a single learner.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Plan the week in Odoo" class="d-block" href="calendarweek.png"><img alt="Plan the week in Odoo" class="img-fluid w-100 d-block" src="calendarweek.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Plan the week</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Check lesson times across the week before adding a booking.</p>
+</figcaption>
+</figure>
+</div>
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Check the teaching team in Odoo" class="d-block" href="instructors.png"><img alt="Check the teaching team in Odoo" class="img-fluid w-100 d-block" src="instructors.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Check the teaching team</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Find instructors in the school roster.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Review training vehicles in Odoo" class="d-block" href="vehicles.png"><img alt="Review training vehicles in Odoo" class="img-fluid w-100 d-block" src="vehicles.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Review training vehicles</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Identify the car to assign to a lesson.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Catch a booking conflict in Odoo" class="d-block" href="conflict.png"><img alt="Catch a booking conflict in Odoo" class="img-fluid w-100 d-block" src="conflict.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Catch a booking conflict</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Read the conflict message before choosing another time.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Move a lesson in Odoo" class="d-block" href="reschedule.png"><img alt="Move a lesson in Odoo" class="img-fluid w-100 d-block" src="reschedule.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Move a lesson</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Enter the revised time in the rescheduling form.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Review lesson history in Odoo" class="d-block" href="progress.png"><img alt="Review lesson history in Odoo" class="img-fluid w-100 d-block" src="progress.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Review lesson history</h3>
+<p style="margin:0;overflow-wrap:anywhere;">See which lessons have been completed.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Check the balance in Odoo" class="d-block" href="fees.png"><img alt="Check the balance in Odoo" class="img-fluid w-100 d-block" src="fees.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Check the balance</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Compare the course fee with amounts paid and outstanding.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Review test attempts in Odoo" class="d-block" href="tests.png"><img alt="Review test attempts in Odoo" class="img-fluid w-100 d-block" src="tests.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Review test attempts</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Keep earlier results visible when a learner retakes a test.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Review a certificate in Odoo" class="d-block" href="certificate.png"><img alt="Review a certificate in Odoo" class="img-fluid w-100 d-block" src="certificate.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Review a certificate</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Check the learner and course on the certificate record.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Print lesson records in Odoo" class="d-block" href="reports.png"><img alt="Print lesson records in Odoo" class="img-fluid w-100 d-block" src="reports.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Print lesson records</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Select lessons and open the print menu for available reports.</p>
+</figcaption>
+</figure>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<figure style="margin:0;padding:14px;background-color:#10263E;border:1px solid #334861;border-radius:12px;">
+<a aria-label="Open full size: Set up practical skills in Odoo" class="d-block" href="configuration.png"><img alt="Set up practical skills in Odoo" class="img-fluid w-100 d-block" src="configuration.png" style="width:100%;max-width:100%;height:auto;border-radius:6px;"/></a>
+<figcaption style="padding:15px 6px 1px;">
+<h3 style="margin:0 0 8px;color:#FFFFFF;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Set up practical skills</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Choose the skills instructors will assess.</p>
+</figcaption>
+</figure>
+</div></div>
+</div>
+</div>
+</section>
+<section aria-label="How it works" style="background-color:#F3F0E9;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">HOW IT WORKS</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">From enrollment to certificate</h2>
+<div style="margin-top:28px;border-top:1px solid #CBB18A;padding-top:20px;">
+<div class="row" style="margin:0;">
+<div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">STEP 01</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Enroll</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Choose a learner and package. Confirm the agreed course terms.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">STEP 02</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Schedule</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Select a car, instructor and time. Resolve any booking conflicts.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">STEP 03</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Teach</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Record attendance and practical skills. Check the lessons left.</p>
+</div>
+</div><div class="col-12 col-md-6 col-lg-3" style="padding:0 10px 20px;">
+<div class="h-100" style="padding:22px;background-color:#FFFFFF;border:1px solid #DDD6CA;border-radius:12px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">STEP 04</p>
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Certify</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Complete required tests and issue the training certificate once the learner qualifies.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Business scenario" style="background-color:#FFFFFF;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<div class="row align-items-center" style="margin:0;">
+<div class="col-12 col-lg-5" style="padding:0 10px 20px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">ILLUSTRATIVE SCENARIO</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">Aarav takes the Basic Car course.</h2>
+<p style="margin:0 0 14px;max-width:430px;overflow-wrap:anywhere;">Aarav Patel enrolls for ten 30-minute lessons. After six completed lessons, he has four left. The school reconciles a partial payment against his invoice.</p>
+</div><div class="col-12 col-lg-7" style="padding:0 10px 20px;">
+<div style="padding:clamp(16px,3vw,28px);background-color:#F3F0E9;border:1px solid #DDD6CA;border-radius:12px;">
+<div class="row" style="margin:0;">
+<div class="col-6" style="padding:0 8px 16px;"><strong class="d-block" style="font-family:Georgia, 'Times New Roman', serif;font-size:clamp(23px,4vw,43px);font-weight:400;line-height:1.08;color:#172940;">5,000</strong><span style="font-size:14px;">Course fee (INR)</span></div>
+<div class="col-6" style="padding:0 8px 16px;"><strong class="d-block" style="font-family:Georgia, 'Times New Roman', serif;font-size:clamp(23px,4vw,43px);font-weight:400;line-height:1.08;color:#974439;">3,000</strong><span style="font-size:14px;">Payment (INR)</span></div>
+</div>
+<div style="padding:14px 8px 0;border-top:1px solid #DDD6CA;">
+<p style="margin:0 0 14px;overflow-wrap:anywhere;"><strong style="color:#974439;">INR 2,000 outstanding</strong></p>
+<p style="margin:0;overflow-wrap:anywhere;">Reception can plan the four remaining lessons while the accounts team follows up on the balance.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Business benefits" style="background-color:#10263E;color:#D2DBE5;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<div class="row align-items-center" style="margin:0;">
+<div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<p style="margin:0 0 12px;color:#E4B875;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">BUSINESS BENEFITS</p>
+<h2 style="margin:0 0 22px;color:#FFFFFF;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">A clearer handover between teams</h2>
+<p style="margin:0 0 14px;max-width:450px;overflow-wrap:anywhere;">Reception, instructors and accounts staff can each check the part of the enrollment they need.</p>
+</div><div class="col-12 col-lg-6" style="padding:0 10px 20px;">
+<ul class="list-unstyled" style="margin:0;padding:0;">
+<li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;overflow-wrap:anywhere;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">01</span> Spot overlapping bookings before a lesson starts.</li>
+<li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;overflow-wrap:anywhere;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">02</span> Trace a rescheduled lesson back to its original time.</li>
+<li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;overflow-wrap:anywhere;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">03</span> Check how much training a learner has left.</li>
+<li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;overflow-wrap:anywhere;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">04</span> Follow up on unpaid fees using invoice balances.</li>
+<li style="padding:12px 0;border-top:1px solid #41546A;color:#FFFFFF;overflow-wrap:anywhere;"><span aria-hidden="true" style="margin-right:12px;color:#E4B875;">05</span> Keep test history alongside the training record.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Installation and configuration" style="background-color:#FFFFFF;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<div class="row" style="margin:0;">
+<div class="col-12 col-lg-4" style="padding:0 10px 20px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">INSTALLATION &amp; CONFIGURATION</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">Prepare your first lesson.</h2>
+<p style="margin:0 0 14px;overflow-wrap:anywhere;"><strong>Odoo 20 Community</strong><br/>Contacts, Product and Accounting</p>
+<p style="margin:0;overflow-wrap:anywhere;"><a href="configuration.png" style="color:#79531E;font-weight:700;text-decoration:underline;">View skills configuration</a></p>
+</div><div class="col-12 col-lg-8" style="padding:0 10px 20px;">
+<ol style="margin:0;padding-left:23px;">
+<li style="padding:0 0 14px 5px;overflow-wrap:anywhere;"><strong style="color:#172940;">Install the module.</strong> Add golok_driving_school_management to your addons path, restart Odoo, update the Apps list and install Driving School Management System.</li>
+<li style="padding:0 0 14px 5px;overflow-wrap:anywhere;"><strong style="color:#172940;">Assign staff roles.</strong> Choose the school company. Give reception, instructors, managers and accountants the access they need.</li>
+<li style="padding:0 0 14px 5px;overflow-wrap:anywhere;"><strong style="color:#172940;">Set up resources.</strong> Create instructors and training vehicles. Set their working hours and blocked periods in the school time zone.</li>
+<li style="padding:0 0 14px 5px;overflow-wrap:anywhere;"><strong style="color:#172940;">Create a course package.</strong> Set the billing product, fee, lesson count, duration and test requirement. Review invoice taxes and journals with your accountant.</li>
+<li style="padding:0 0 14px 5px;overflow-wrap:anywhere;"><strong style="color:#172940;">Book a lesson.</strong> Link a learner to a contact, confirm the enrollment and schedule the first lesson with an available instructor and vehicle.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Frequently asked questions" style="background-color:#F7F6F3;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<div class="row" style="margin:0;">
+<div class="col-12 col-lg-4" style="padding:0 10px 20px;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">FREQUENTLY ASKED QUESTIONS</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">Good to know.</h2>
+</div><div class="col-12 col-lg-8" style="padding:0 10px 20px;">
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Can two learners book the same car at once?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">No. Overlapping bookings for the same vehicle, instructor or learner are blocked.</p>
+</div>
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">What if the package price changes?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">A confirmed enrollment keeps its agreed terms. A later package edit leaves that agreement intact.</p>
+</div>
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Can an instructor see invoices?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">The instructor role covers assigned training work. Invoice access requires separate accounting permissions.</p>
+</div>
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Does a draft payment reduce the balance?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">No. Reconcile the payment against the invoice in Odoo to update the amount due.</p>
+</div>
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Can a learner retake a test?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">Yes. Record a new attempt and keep the previous result. A required test must be passed before certification.</p>
+</div>
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Is Odoo Enterprise required?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">The module was tested on Odoo 20 Community.</p>
+</div>
+<div style="padding:15px 0;border-top:1px solid #DDD6CA;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Is the certificate a driving licence?</h3>
+<p style="margin:0;overflow-wrap:anywhere;">No. It records training completion at the school. Government licensing is outside the module.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Golok Technology and support" style="background-color:#F3F0E9;color:#596477;padding:clamp(42px,6vw,92px) clamp(16px,4vw,56px);">
+<div style="max-width:1170px;margin:0 auto;">
+<div class="text-center" style="max-width:760px;margin:0 auto;">
+<p style="margin:0 0 12px;color:#79531E;font-size:12px;font-weight:700;letter-spacing:2px;overflow-wrap:anywhere;">DEMO AND SUPPORT</p>
+<h2 style="margin:0 0 22px;color:#172940;font-family:Georgia, 'Times New Roman', serif;font-size:clamp(32px,4.4vw,54px);font-weight:400;line-height:1.08;overflow-wrap:anywhere;">See a lesson from booking to completion.</h2>
+<p style="margin:0 0 14px;font-size:18px;overflow-wrap:anywhere;">Contact Golok Technology for a walkthrough or help setting up your school.</p>
+<div style="max-width:390px;margin:27px auto 0;padding-top:23px;border-top:1px solid #CBB18A;">
+<h3 style="margin:0 0 8px;color:#172940;font-size:21px;line-height:1.25;overflow-wrap:anywhere;">Golok Technology</h3>
+<p style="margin:0 0 14px;overflow-wrap:anywhere;">Thoughtful software for real business challenges.</p>
+<p style="margin:0;overflow-wrap:anywhere;"><a href="mailto:patelyash.gokul@gmail.com" style="color:#79531E;font-size:14px;font-weight:700;text-decoration:underline;">patelyash.gokul@gmail.com</a></p>
+</div>
+</div>
+</div>
+</section>
+</div>
