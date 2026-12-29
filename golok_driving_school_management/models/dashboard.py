@@ -8,6 +8,7 @@ from odoo.exceptions import AccessError
 class Dashboard(models.TransientModel):
     _name = 'golok.driving.dashboard'
     _description = 'School overview'
+    _rec_name = 'company_id'
 
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
     currency_id = fields.Many2one('res.currency', required=True, default=lambda self: self.env.company.currency_id)

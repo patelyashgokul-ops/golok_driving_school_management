@@ -30,4 +30,5 @@
           'reports/training.xml'],
  'application': True,
  'installable': True,
- 'auto_install': False}
+ 'auto_install': False,
+ 'demo': ['demo/demo.xml']}

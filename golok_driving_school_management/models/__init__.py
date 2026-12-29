@@ -9,3 +9,4 @@ from . import billing
 from . import exam
 from . import certificate
 from . import dashboard
+from . import demo

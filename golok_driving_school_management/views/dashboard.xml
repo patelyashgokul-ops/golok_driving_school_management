@@ -10,36 +10,36 @@
                         <field name="company_id" readonly="1"/><field name="currency_id" invisible="not finance"/>
                         <field name="operations" invisible="1"/><field name="training" invisible="1"/><field name="finance" invisible="1"/>
                     </group>
-                    <div class="d-flex flex-wrap">
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not operations" context="{'metric':'learners'}">
+                    <div class="d-grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not operations" context="{'metric':'learners'}">
                         <i class="fa fa-users fa-lg text-primary me-2" title="Active learners"/><span>Active learners</span>
                         <div class="fs-1 fw-bold mt-2"><field name="learners" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not operations" context="{'metric':'instructors'}">
-                        <i class="fa fa-id-card fa-lg text-primary me-2" title="Active instructors"/><span>Active instructors</span>
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not operations" context="{'metric':'instructors'}">
+                        <i class="fa fa-user fa-lg text-primary me-2" title="Active instructors"/><span>Active instructors</span>
                         <div class="fs-1 fw-bold mt-2"><field name="instructors" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not operations" context="{'metric':'vehicles'}">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not operations" context="{'metric':'vehicles'}">
                         <i class="fa fa-car fa-lg text-primary me-2" title="Available vehicles now"/><span>Available vehicles now</span>
                         <div class="fs-1 fw-bold mt-2"><field name="vehicles" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'today'}">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not training" context="{'metric':'today'}">
                         <i class="fa fa-calendar fa-lg text-primary me-2" title="Lessons today"/><span>Lessons today</span>
                         <div class="fs-1 fw-bold mt-2"><field name="today" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'pending'}">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not training" context="{'metric':'pending'}">
                         <i class="fa fa-pencil fa-lg text-primary me-2" title="Pending tests"/><span>Pending tests</span>
                         <div class="fs-1 fw-bold mt-2"><field name="pending" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'week'}">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not training" context="{'metric':'week'}">
                         <i class="fa fa-clock-o fa-lg text-primary me-2" title="Scheduled this week"/><span>Scheduled this week</span>
                         <div class="fs-1 fw-bold mt-2"><field name="week" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not training" context="{'metric':'done'}">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not training" context="{'metric':'done'}">
                         <i class="fa fa-check fa-lg text-primary me-2" title="Completed this week"/><span>Completed this week</span>
                         <div class="fs-1 fw-bold mt-2"><field name="done" readonly="1"/></div>
                     </button>
-                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 m-2 text-start" invisible="not finance" context="{'metric':'balance'}">
+                    <button type="object" name="action_details" class="btn btn-light border rounded p-4 text-start" invisible="not finance" context="{'metric':'balance'}">
                         <i class="fa fa-money fa-lg text-primary me-2" title="Outstanding fees"/><span>Outstanding fees</span>
                         <div class="fs-1 fw-bold mt-2"><field name="balance" readonly="1"/></div>
                     </button>
