@@ -44,5 +44,5 @@
         <field name="res_model">golok.driving.assessment</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_assessment" parent="menu_training" action="action_assessment"/>
+    <menuitem id="menu_assessment" parent="menu_assessments" action="action_assessment"/>
 </odoo>

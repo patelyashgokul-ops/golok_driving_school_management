@@ -4,6 +4,7 @@
         <field name="model">golok.driving.enrollment</field>
         <field name="arch" type="xml">
             <list>
+                <field name="progress" widget="progressbar"/>
                 <field name="reference"/>
                 <field name="learner_id"/>
                 <field name="package_id"/>
@@ -20,15 +21,16 @@
         <field name="arch" type="xml">
             <form>
             <header>
-                <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
-                <button name="action_cancel" type="object" string="Cancel" invisible="state in ('cancelled','completed')"/>
-                <button name="action_restart" type="object" string="New enrollment" invisible="state != 'cancelled'"/>
+                <button name="action_confirm" groups="golok_driving_school_management.group_reception" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                <button name="action_cancel" groups="golok_driving_school_management.group_reception" type="object" string="Cancel" invisible="state in ('cancelled','completed')"/>
+                <button name="action_restart" groups="golok_driving_school_management.group_reception" type="object" string="New enrollment" invisible="state != 'cancelled'"/>
                 <field name="state" widget="statusbar"/>
             </header>
             <sheet>
+                <field name="can_bill" invisible="1"/>
                 <div name="button_box" class="oe_button_box">
                     <button type="object" name="action_invoice" icon="fa-file-text-o" class="oe_stat_button"
-                            groups="account.group_account_invoice" string="Invoice" invisible="state == 'draft'"/><button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/></div>
+                            groups="account.group_account_invoice" string="Invoice" invisible="not can_bill or state == 'draft'"/><button name="action_lessons" type="object" string="Lessons" icon="fa-calendar" class="oe_stat_button" groups="golok_driving_school_management.group_reception,golok_driving_school_management.group_instructor"/></div>
                 <group>
                     <group>
                         <field name="reference"/><field name="company_id" readonly="id"/>
@@ -46,7 +48,7 @@
                     <field name="completed_count"/><field name="remaining"/><field name="unbooked"/>
                     <field name="progress" widget="progressbar"/>
                 </group>
-                <group string="Billing" groups="account.group_account_invoice" invisible="not course">
+                <group string="Billing" groups="account.group_account_invoice" invisible="not can_bill or not course">
                     <field name="billed"/><field name="unbilled"/><field name="settled"/>
                     <field name="credits"/><field name="outstanding"/>
                     <field name="installment_ids" context="{'default_company_id': company_id}">
@@ -78,4 +80,12 @@
         <field name="view_mode">list,form</field>
     </record>
     <menuitem id="menu_enrollment" parent="menu_training" action="action_enrollment"/>
+    <record id="action_fees" model="ir.actions.act_window">
+        <field name="name">Training fees</field>
+        <field name="res_model">golok.driving.enrollment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','!=','draft')]</field>
+    </record>
+    <menuitem id="menu_fees" name="Fees" parent="menu_school" sequence="50" action="action_fees"
+              groups="account.group_account_invoice"/>
 </odoo>

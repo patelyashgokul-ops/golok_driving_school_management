@@ -42,6 +42,17 @@ class Billing(models.Model):
     invoice_ids = fields.One2many('account.move', 'driving_enrollment_id', readonly=True,
                                   groups='account.group_account_invoice')
 
+    can_bill = fields.Boolean(compute='_can_bill')
+
+    @api.depends_context('uid')
+    def _can_bill(self):
+        allowed = self.env.su or (self.env.user.has_group('account.group_account_invoice') and any(
+            self.env.user.has_group('golok_driving_school_management.group_' + role)
+            for role in ('manager', 'accountant')
+        ))
+        for record in self:
+            record.can_bill = allowed
+
     def _check_billing(self):
         self.ensure_one()
         self.check_access('read')
@@ -83,10 +94,12 @@ class FeePlan(models.Model):
 
     @api.depends('invoice_ids.state', 'invoice_ids.amount_residual', 'invoice_ids.amount_total',
                  'invoice_ids.reversal_move_ids.state', 'invoice_ids.reversal_move_ids.amount_residual',
-                 'invoice_ids.reversal_move_ids.amount_total', 'fee')
+                 'invoice_ids.reversal_move_ids.amount_total', 'fee', 'state')
     def _balances(self):
         for r in self:
-            r._check_billing()
+            if not r.can_bill:
+                r.billed = r.settled = r.credits = r.outstanding = r.unbilled = 0
+                continue
             posted = r.invoice_ids.filtered(lambda move: move.state == 'posted')
             credits = posted.reversal_move_ids.filtered(lambda m: m.state == 'posted' and m.move_type == 'out_refund')
             r.credits = sum(credits.mapped('amount_total'))

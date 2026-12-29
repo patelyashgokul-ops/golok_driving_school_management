@@ -2,4 +2,7 @@
     <menuitem id="menu_school" name="Driving School" sequence="45"/>
     <menuitem id="menu_training" name="Training" parent="menu_school" sequence="20"/>
     <menuitem id="menu_resources" name="Resources" parent="menu_school" sequence="30"/>
+    <menuitem id="menu_assessments" name="Assessments" parent="menu_school" sequence="40"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_school" sequence="90"
+              groups="golok_driving_school_management.group_manager"/>
 </odoo>

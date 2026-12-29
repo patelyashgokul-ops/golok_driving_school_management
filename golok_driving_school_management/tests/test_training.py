@@ -285,3 +285,20 @@ class TestTraining(TransactionCase):
         self.assertTrue(pdf.startswith(b'%PDF'))
         cert.action_revoke()
         self.assertNotEqual(cert.reference, model.create(vals).reference)
+
+    def test_access_matrix(self):
+        accountant = new_test_user(self.env, login='school_finance', groups=self.prefix + 'accountant')
+        another = new_test_user(self.env, login='another_teacher', groups=self.prefix + 'instructor')
+        lessons = self._ten()
+        for user in (another, accountant):
+            with self.assertRaises(AccessError):
+                lessons.with_user(user).action_complete()
+        with self.assertRaises(AccessError):
+            lessons.enrollment_id.with_user(accountant).action_invoice()
+        self.assertFalse(lessons.enrollment_id.with_user(accountant).can_bill)
+        self.assertFalse(lessons.with_user(another).search([('id', 'in', lessons.ids)]))
+        for model, user in [('lesson', self.teacher), ('lesson', self.staff), ('enrollment', accountant),
+                            ('learner', self.staff), ('package', self.staff), ('assessment', self.teacher)]:
+            for mode in ('list', 'form', 'search'):
+                view = self.env['golok.driving.' + model].with_user(user).get_view(view_type=mode)
+                self.assertTrue(view['arch'])

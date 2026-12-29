@@ -35,5 +35,5 @@
         <field name="res_model">golok.driving.skill</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_skill" parent="menu_training" action="action_skill"/>
+    <menuitem id="menu_skill" parent="menu_configuration" action="action_skill"/>
 </odoo>

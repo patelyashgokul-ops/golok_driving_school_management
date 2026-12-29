@@ -30,7 +30,7 @@
             </header>
             <sheet>
                 <group>
-                    <group><field name="reference"/><field name="company_id"/><field name="enrollment_id" readonly="id"/>
+                    <group><field name="reference"/><field name="company_id"/><field name="enrollment_id" readonly="id" groups="golok_driving_school_management.group_reception"/>
                         <field name="learner_name"/><field name="minutes"/></group>
                     <group><field name="instructor_id" readonly="id and state != 'draft'"/>
                         <field name="vehicle_id" readonly="id and state != 'draft'"/>
